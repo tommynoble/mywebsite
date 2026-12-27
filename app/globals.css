@@ -157,3 +157,148 @@ html {
 .mobile-menu {
   animation: slideDown 0.2s ease-out;
 }
+
+/* Hero animated gradient blobs */
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+}
+@media (max-width: 767px) {
+  .hero-blob { opacity: 0.36; }
+}
+/* Each blob fades into a second brand color. Fading opacity keeps the motion smooth on phones. */
+.hero-blob::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--blob-next);
+  opacity: 0;
+  will-change: opacity;
+  animation: heroColorShift var(--blob-color-time) ease-in-out infinite alternate;
+}
+.hero-blob-1 {
+  --blob-next: rgba(139, 92, 246, 0.5);
+  --blob-color-time: 7s;
+  width: min(560px, 110vw); height: min(560px, 110vw); top: -12%; left: -8%;
+  background: rgba(20, 184, 166, 0.5);
+  animation: heroDrift1 13s ease-in-out infinite alternate;
+}
+.hero-blob-2 {
+  --blob-next: rgba(34, 211, 238, 0.5);
+  --blob-color-time: 9s;
+  width: min(660px, 125vw); height: min(660px, 125vw); top: 6%; right: -12%;
+  background: rgba(168, 85, 247, 0.45);
+  animation: heroDrift2 16s ease-in-out infinite alternate;
+}
+.hero-blob-3 {
+  --blob-next: rgba(168, 85, 247, 0.42);
+  --blob-color-time: 8s;
+  width: min(500px, 100vw); height: min(500px, 100vw); bottom: -16%; left: 32%;
+  background: rgba(34, 211, 238, 0.5);
+  animation: heroDrift3 14s ease-in-out infinite alternate;
+}
+.hero-blob-4 {
+  --blob-next: rgba(20, 184, 166, 0.42);
+  --blob-color-time: 10s;
+  width: min(420px, 90vw); height: min(420px, 90vw); bottom: -10%; right: 8%;
+  background: rgba(99, 102, 241, 0.34);
+  animation: heroDrift4 17s ease-in-out infinite alternate;
+}
+@keyframes heroColorShift {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes heroDrift1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(24vw, 8vh) scale(1.2); }
+  100% { transform: translate(8vw, 28vh) scale(0.95); }
+}
+@keyframes heroDrift2 {
+  0%   { transform: translate(0, 0) scale(1.1); }
+  50%  { transform: translate(-20vw, 20vh) scale(0.9); }
+  100% { transform: translate(-34vw, -4vh) scale(1.15); }
+}
+@keyframes heroDrift3 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-22vw, -16vh) scale(1.25); }
+  100% { transform: translate(18vw, -24vh) scale(1); }
+}
+@keyframes heroDrift4 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-16vw, -22vh) scale(1.2); }
+  100% { transform: translate(-40vw, -6vh) scale(0.9); }
+}
+
+/* Accessibility baseline */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .animate-fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-blob {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-blob::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+
+/* A slide and its case study share a palette, including the fixed navigation. */
+body {
+  --project-accent: #0f766e;
+  --project-tint: white;
+  --project-glow: transparent;
+  --project-light: linear-gradient(115deg, rgb(255 255 255 / 78%), transparent 88%);
+}
+body:has([data-project="yendidi"]) {
+  --project-accent: #963b17;
+  --project-tint: #f8e3d7;
+  --project-glow: #f5ad83;
+}
+body:has([data-project="culdaet-audio"]) {
+  --project-accent: #374b69;
+  --project-tint: #dae3f1;
+  --project-glow: #91afe3;
+}
+body:has([data-project="scout-cam"]) {
+  --project-accent: #38551c;
+  --project-tint: #e6f1cd;
+  --project-glow: #bada61;
+}
+body:has([data-project="culdaet-website"]) {
+  --project-accent: #60493e;
+  --project-tint: #e8dfd8;
+  --project-glow: #d3a488;
+}
+body:has([data-project="snapciet"]) {
+  --project-accent: #7e22ce;
+  --project-tint: #ede3fa;
+  --project-glow: #c6a6f7;
+}
+body:has([data-project="yendidii-website"]) {
+  --project-accent: #9c3f12;
+  --project-tint: #fae7d3;
+  --project-glow: #ffc280;
+}
+
+:root {
+  --contact-gradient:
+    radial-gradient(ellipse 65% 95% at 4% 100%, #ffbc9bb8, transparent 80%),
+    radial-gradient(ellipse 53% 90% at 100% 100%, #ceb5ee99, transparent 80%),
+    radial-gradient(ellipse 65% 110% at 76% 0%, #96e1cfba, transparent 80%),
+    linear-gradient(110deg, #fff4e4, #f5f7e8 54%, #f9edf2);
+}

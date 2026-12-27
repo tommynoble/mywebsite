@@ -1,0 +1,10 @@
+.project {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: white;
+}
+.project > [data-backdrop] { height: 42rem; }
+.project[data-project="yendidi"] > [data-backdrop] { height: clamp(46rem, 65vw, 55rem); }
+.project > article { background-color: transparent; }
+.project header > p:first-child { color: var(--project-accent); }

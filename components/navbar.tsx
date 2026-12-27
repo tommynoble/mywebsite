@@ -1,171 +1,212 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
-import { useRouter, usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Menu, X, Home, User, Briefcase, FileText, Mail, Github, Linkedin } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { usePathname } from "next/navigation"
+import { ArrowUpRight, Github, Instagram, Linkedin } from "lucide-react"
+import styles from "./navbar.module.css"
 
 const navigation = [
-  { name: "home", href: "/", icon: Home },
-  { name: "about", href: "/about", icon: User },
-  { name: "journey", href: "/journey", icon: Briefcase },
-  { name: "work", href: "/work", icon: Briefcase },
-  { name: "connect", href: "/contact", icon: Mail },
+  { name: "Home", href: "/" },
+  { name: "Work", href: "/work" },
+  { name: "About", href: "/about" },
+  { name: "Journey", href: "/journey" },
 ]
 
 const socialLinks = [
-  { name: "GitHub", href: "https://github.com", icon: Github },
-  { name: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
+  { name: "GitHub", href: "https://github.com/tommynoble", icon: Github },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/thomas-boye-asante-6241a7145",
+    icon: Linkedin,
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/thomasasante_/",
+    icon: Instagram,
+  },
 ]
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const router = useRouter()
+  const [scrolled, setScrolled] = useState(false)
+  const [compact, setCompact] = useState(false)
+  const nav = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
+  const close = () => setIsOpen(false)
+
+  const section =
+    pathname === "/contact"
+      ? "Contact"
+      : (navigation.find(
+          ({ href }) => pathname === href || pathname.startsWith(href + "/"),
+        )?.name ?? "Menu")
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  const handleNavClick = (href: string) => {
     setIsOpen(false)
-    router.push(href)
+    setCompact(false)
+  }, [pathname])
+
+  useEffect(() => {
+    // A small travel threshold filters out trackpad jitter and scroll bounce.
+    let anchor = window.scrollY
+    const update = () => {
+      const length = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      const y = Math.max(0, Math.min(window.scrollY, length))
+      const progress = length ? Math.min(1, y / length) : 0
+      nav.current?.style.setProperty("--remaining", String(100 * (1 - progress)))
+      setScrolled(y > 24)
+      if (y <= 80) {
+        setCompact(false)
+      } else if (y <= anchor - 8) {
+        setCompact(false)
+      } else if (y >= anchor + 32) {
+        if (!isOpen && !nav.current?.querySelector(":focus-visible"))
+          setCompact(true)
+      } else return
+      anchor = y
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    const resize = new ResizeObserver(update)
+    resize.observe(document.body)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+      resize.disconnect()
+    }
+  }, [isOpen, pathname])
+
+  function showMenu() {
+    setCompact(false)
+    if (window.matchMedia("(min-width: 900px)").matches) {
+      requestAnimationFrame(() => {
+        const current =
+          nav.current?.querySelector<HTMLElement>("[aria-current]")
+        const first = nav.current?.querySelector<HTMLElement>("#main-menu a")
+        ;(current ?? first)?.focus({ preventScroll: true })
+      })
+    } else {
+      setIsOpen((open) => !open)
+    }
   }
 
+  useEffect(() => {
+    if (!isOpen) return
+    const outside = (e: PointerEvent) => {
+      if (!nav.current?.contains(e.target as Node)) setIsOpen(false)
+    }
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false)
+        toggle.current?.focus()
+      }
+    }
+    const desktop = window.matchMedia("(min-width: 900px)")
+    const reset = () => setIsOpen(false)
+    desktop.addEventListener("change", reset)
+    document.addEventListener("pointerdown", outside)
+    document.addEventListener("keydown", escape)
+    return () => {
+      desktop.removeEventListener("change", reset)
+      document.removeEventListener("pointerdown", outside)
+      document.removeEventListener("keydown", escape)
+    }
+  }, [isOpen])
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-      <div className="flex justify-center pt-[39px] px-4">
-        <div 
-          className={cn(
-            "relative flex items-center justify-between h-16 md:h-20 px-8 rounded-full transition-all duration-300 max-w-5xl w-full border border-white/30",
-            isScrolled
-              ? "bg-white/40 backdrop-blur-md"
-              : "bg-white/60 backdrop-blur-md"
-          )}
-          style={{
-            boxShadow: '0 0 50px rgba(255, 255, 255, 0.3), 0 0 100px rgba(255, 255, 255, 0.2), 0 0 150px rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.1)'
-          }}
-        >
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link 
-              href="/" 
-              onClick={() => handleNavClick("/")}
-              className="flex items-center space-x-3 group"
+    <nav
+      ref={nav}
+      aria-label="Main"
+      className={styles.bar}
+      data-scrolled={scrolled}
+      data-compact={compact}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close()
+      }}
+    >
+      <svg className={styles.progress} aria-hidden="true" fill="none" strokeWidth="2">
+        <rect width="100%" height="100%" rx="27" ry="27" stroke="var(--project-accent)" strokeOpacity=".15" />
+        <rect width="100%" height="100%" rx="27" ry="27" stroke="var(--project-accent)"
+          pathLength="100" strokeDasharray="100" strokeDashoffset="var(--remaining, 100)" strokeLinecap="round" />
+      </svg>
+      <Link
+        href="/"
+        onClick={close}
+        aria-label="Thomas Boye, home"
+        className={styles.brand}
+      >
+        <Image
+          src="/images/about/logo-avatar.jpg"
+          alt=""
+          width={80}
+          height={80}
+          priority
+          className="size-10 rounded-full object-cover ring-1 ring-black/10"
+        />
+        <span className={styles.identity}>
+          <span className="block text-[17px] font-semibold leading-5 tracking-tight">
+            Thomas Boye
+          </span>
+          <span className="block text-xs leading-4 text-slate-600">
+            Product Designer
+          </span>
+        </span>
+      </Link>
+      {compact && <span className={styles.section}>{section}</span>}
+      <button
+        ref={toggle}
+        type="button"
+        className={styles.toggle}
+        onClick={showMenu}
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
+        aria-controls="main-menu"
+      />
+      <div id="main-menu" className={styles.menu} data-open={isOpen}>
+        <div className={styles.links}>
+          {navigation.map(({ name, href }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={close}
+              aria-current={
+                pathname === href
+                  ? "page"
+                  : pathname.startsWith(href + "/")
+                    ? "location"
+                    : undefined
+              }
             >
-              <div className="relative">
-                <div className="w-10 h-10 bg-gradient-to-r from-teal-500 to-cyan-400 rounded-lg flex items-center justify-center text-white font-bold text-lg group-hover:scale-110 transition-transform">
-                  T
-                </div>
-                <div className="absolute -inset-1 bg-gradient-to-r from-teal-500 to-cyan-400 rounded-lg blur opacity-25 group-hover:opacity-75 transition-opacity"></div>
-              </div>
-              <div className="hidden sm:block">
-                <div className="font-bold text-gray-800 text-lg">Thomas Boye</div>
-                <div className="text-xs text-gray-600 -mt-1">UI/UX Designer</div>
-              </div>
+              {name}
             </Link>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
-            {navigation.map((item) => {
-              const isActive = pathname === item.href
-              return (
-                <Button
-                  key={item.name}
-                  variant="ghost"
-                  className={cn(
-                    "nav-link text-gray-600 hover:text-gray-900 hover:bg-gray-100/50 px-4 py-2 rounded-lg transition-all duration-300 font-outfit text-base font-normal",
-                    isActive && "bg-gray-200/70 text-gray-900"
-                  )}
-                  onClick={() => handleNavClick(item.href)}
-                >
-                  {item.name}
-                </Button>
-              )
-            })}
-          </div>
-
-          {/* Desktop Social Links & CTA */}
-          <div className="hidden md:flex items-center space-x-4">
-            {socialLinks.map((social) => {
-              const IconComponent = social.icon
-              return (
-                <Link
-                  key={social.name}
-                  href={social.href}
-                  className="text-gray-600 hover:text-teal-600 transition-colors"
-                  aria-label={social.name}
-                >
-                  <IconComponent size={20} />
-                </Link>
-              )
-            })}
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-600 hover:text-gray-900"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </Button>
-          </div>
+          ))}
         </div>
-        
-        
-        {/* Mobile Navigation Menu */}
-        {isOpen && (
-          <div className="absolute top-full left-4 right-4 mt-2 md:hidden">
-            <div className="mobile-menu px-4 pt-4 pb-6 space-y-1 bg-white/95 backdrop-blur-md shadow-lg rounded-3xl border border-gray-200">
-              {navigation.map((item) => {
-                const IconComponent = item.icon
-                const isActive = pathname === item.href
-                return (
-                  <Button
-                    key={item.name}
-                    variant="ghost"
-                    className={cn(
-                      "w-full justify-start text-gray-700 hover:bg-gray-100/50 font-outfit text-base font-normal",
-                      isActive && "bg-gray-200/70 text-gray-900"
-                    )}
-                    onClick={() => handleNavClick(item.href)}
-                  >
-                    <IconComponent size={18} className="mr-2" />
-                    {item.name}
-                  </Button>
-                )
-              })}
-              
-              {/* Mobile Social Links */}
-              <div className="flex items-center justify-center space-x-6 pt-4 border-t border-gray-200 mt-4">
-                {socialLinks.map((social) => {
-                  const IconComponent = social.icon
-                  return (
-                    <Link
-                      key={social.name}
-                      href={social.href}
-                      className="text-gray-600 hover:text-teal-600 transition-colors"
-                      aria-label={social.name}
-                    >
-                      <IconComponent size={20} />
-                    </Link>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        )}
+        <div className={styles.actions}>
+          {socialLinks.map(({ name, href, icon: Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              onClick={close}
+              aria-label={name}
+            >
+              <Icon size={18} strokeWidth={1.75} aria-hidden />
+            </a>
+          ))}
+          <Link
+            href="/contact"
+            onClick={close}
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            className={styles.contact}
+          >
+            Let’s talk <ArrowUpRight size={17} aria-hidden />
+          </Link>
+        </div>
       </div>
     </nav>
   )

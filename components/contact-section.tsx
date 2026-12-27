@@ -1,197 +1,196 @@
 "use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Mail, MapPin, ArrowRight, Github, Linkedin } from "lucide-react"
-import { toast } from "sonner"
+import Image from "next/image"
+import { useEffect, useState, type FormEvent } from "react"
+import { ArrowUpRight, Check, Copy, ArrowRight } from "lucide-react"
+import styles from "./contact-section.module.css"
+
+const email = "thomasboyeasante@gmail.com"
+const topics = [
+  ["A role", "What’s the role, and who would I be working with?"],
+  ["A project", "What are you building, and who’s it for?"],
+  ["Just saying hi", "What’s on your mind?"],
+]
+const links = [
+  ["LinkedIn", "https://www.linkedin.com/in/thomas-boye-asante-6241a7145"],
+  ["GitHub", "https://github.com/tommynoble"],
+  ["Résumé", "/resume.pdf"],
+]
+
+function LocalTime() {
+  const [time, setTime] = useState("")
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    })
+    const update = () => setTime(format.format(new Date()))
+    update()
+    const timer = setInterval(update, 15000)
+    return () => clearInterval(timer)
+  }, [])
+  return <span>{time}</span>
+}
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [topic, setTopic] = useState(0)
+  const [feedback, setFeedback] = useState("")
+  const [draft, setDraft] = useState(false)
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(email)
+      setFeedback("Address copied")
+    } catch {
+      setFeedback("Select the address to copy it manually.")
+    }
+    setTimeout(() => setFeedback(""), 3000)
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    await new Promise(resolve => setTimeout(resolve, 1500))
-    toast.success("Message sent! I'll get back to you within 24 hours.")
-    setFormData({ name: '', email: '', message: '' })
-    setIsSubmitting(false)
-  }
-
-  const fadeInUp = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: "easeOut" }
+  function compose(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const subject = encodeURIComponent(
+      `${topics[topic][0]} — ${data.get("name")}`,
+    )
+    const body = encodeURIComponent(
+      `${data.get("message")}\n\n${data.get("name")}\n${data.get("reply")}`,
+    )
+    if (data.get("client") === "gmail") {
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}&body=${body}`,
+        "_blank",
+        "noopener,noreferrer",
+      )
+    } else {
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+    }
+    setDraft(true)
   }
 
   return (
-    <section id="contact" className="min-h-screen py-24 px-6 md:px-12 xl:px-32 bg-gradient-connect-light">
-      <div className="max-w-5xl mx-auto w-full">
-
-        {/* Page Header — matches Journey/About style */}
-        <motion.div {...fadeInUp} className="mb-8">
-          <h1 className="text-xl md:text-xl lg:text-2xl text-gray-700 mb-2">
-            Say <span className="font-semibold">Hello</span>
-          </h1>
-        </motion.div>
-
-        {/* Impact Statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-          className="mb-20"
-        >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-gray-700 max-w-4xl">
-            Have a project in mind?{" "}
-            <span className="text-gradient-teal">Let&apos;s talk.</span>
-          </h2>
-          <p className="mt-8 text-xl text-gray-600 font-light max-w-2xl leading-relaxed">
-            I&apos;m always open to new opportunities, collaborations, and conversations. Drop me a message and I&apos;ll get back to you within 24 hours.
-          </p>
-        </motion.div>
-
-        {/* Main Grid */}
-        <div className="grid md:grid-cols-[1fr_2fr] gap-16 items-start">
-
-          {/* Left Column — Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            className="space-y-10"
-          >
-            <div className="space-y-6">
-              <div>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Email</p>
-                <a
-                  href="mailto:thomas@thomasboye.com"
-                  className="text-lg text-gray-800 font-light hover:text-teal-600 transition-colors"
-                >
-                  thomas@thomasboye.com
-                </a>
-              </div>
-              <div className="border-t border-gray-200/60" />
-              <div>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Location</p>
-                <p className="text-lg text-gray-800 font-light flex items-center gap-2">
-                  <MapPin size={16} className="text-gray-400" />
-                  Herndon, Virginia
-                </p>
-              </div>
-              <div className="border-t border-gray-200/60" />
-              <div>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Elsewhere</p>
-                <div className="flex gap-5">
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-gray-500 hover:text-gray-900 transition-colors"
-                    aria-label="GitHub"
-                  >
-                    <Github size={20} />
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/thomas-boye-asante-6241a7145"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-gray-500 hover:text-teal-600 transition-colors"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin size={20} />
-                  </a>
-                </div>
-              </div>
+    <section id="contact" className={styles.contact}>
+      <div className={styles.layout}>
+        <div>
+          <div className={styles.identity}>
+            <Image
+              src="/images/about/logo-avatar.jpg"
+              alt=""
+              width={54}
+              height={54}
+              priority
+            />
+            <div>
+              <p>Thomas Boye Asante</p>
+              <p>
+                Fredericksburg, VA <LocalTime />
+              </p>
             </div>
-          </motion.div>
-
-          {/* Right Column — Minimal Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
-          >
-            <form onSubmit={handleSubmit} className="space-y-8">
-
-              <div className="grid md:grid-cols-2 gap-8">
-                <div className="group">
-                  <label htmlFor="name" className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="Your name"
-                    className="w-full bg-transparent border-0 border-b border-gray-200 pb-3 text-lg text-gray-800 font-light placeholder:text-gray-300 focus:outline-none focus:border-teal-400 transition-colors"
-                  />
-                </div>
-
-                <div className="group">
-                  <label htmlFor="email" className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="your@email.com"
-                    className="w-full bg-transparent border-0 border-b border-gray-200 pb-3 text-lg text-gray-800 font-light placeholder:text-gray-300 focus:outline-none focus:border-teal-400 transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  required
-                  rows={5}
-                  placeholder="Tell me about your project..."
-                  className="w-full bg-transparent border-0 border-b border-gray-200 pb-3 text-lg text-gray-800 font-light placeholder:text-gray-300 focus:outline-none focus:border-teal-400 transition-colors resize-none"
-                />
-              </div>
-
-              <div className="pt-4">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full overflow-hidden transition-all duration-300 disabled:opacity-60"
-                >
-                  <div className="absolute inset-0 bg-gray-900 group-hover:bg-teal-600 transition-colors duration-300" />
-                  <span className="relative text-white font-bold text-lg">
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                  </span>
-                  {!isSubmitting && (
-                    <ArrowRight size={20} className="relative text-white group-hover:translate-x-1 transition-transform duration-300" />
-                  )}
-                </button>
-              </div>
-
-            </form>
-          </motion.div>
+          </div>
+          <h1>
+            Let’s <span>talk.</span>
+          </h1>
+          <p className={styles.lead}>
+            Looking for a product designer? Tell me about your team, what you’re
+            building, and where I can help.
+          </p>
+          <div className={styles.address}>
+            <a href={"mailto:" + email}>{email}</a>
+            <button
+              type="button"
+              aria-label="Copy email address"
+              title="Copy email address"
+              onClick={copyAddress}
+            >
+              {feedback === "Address copied" ? (
+                <Check size={18} />
+              ) : (
+                <Copy size={18} />
+              )}
+            </button>
+            <span role="status">{feedback}</span>
+          </div>
+          <div className={styles.links}>
+            {links.map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer">
+                {label} <ArrowUpRight size={15} aria-hidden />
+              </a>
+            ))}
+          </div>
         </div>
-
+        <form
+          className={styles.form}
+          onSubmit={compose}
+          onChange={() => setDraft(false)}
+        >
+          <fieldset>
+            <legend>What’s this about?</legend>
+            <div className={styles.topics}>
+              {topics.map(([name], i) => (
+                <label key={name}>
+                  <input
+                    className="sr-only"
+                    type="radio"
+                    name="topic"
+                    checked={topic === i}
+                    onChange={() => setTopic(i)}
+                    value={name}
+                  />
+                  <span>{name}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label>
+            Your name
+            <input
+              name="name"
+              autoComplete="name"
+              placeholder="Full name"
+              required
+              pattern=".*\S.*"
+            />
+          </label>
+          <label>
+            Your email
+            <input
+              name="reply"
+              type="email"
+              autoComplete="email"
+              placeholder="you@company.com"
+              required
+            />
+          </label>
+          <label>
+            Message
+            <textarea
+              name="message"
+              rows={4}
+              placeholder={topics[topic][1]}
+              required
+            />
+          </label>
+          <div className={styles.compose}>
+            <select
+              name="client"
+              aria-label="Choose email app"
+              defaultValue="default"
+            >
+              <option value="default">Email app</option>
+              <option value="gmail">Gmail</option>
+            </select>
+            <button type="submit">
+              Open draft <ArrowRight size={17} aria-hidden />
+            </button>
+          </div>
+          <p role="status">
+            {draft
+              ? "No draft? Try the other email option or copy my address."
+              : "You’ll review and send the message in your email app."}
+          </p>
+        </form>
       </div>
     </section>
   )

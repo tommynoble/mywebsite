@@ -1,0 +1,298 @@
+.contact {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding: clamp(148px, 11vw, 186px) clamp(24px, 5vw, 48px)
+    clamp(60px, 6vw, 108px);
+  color: #101b27;
+}
+.layout {
+  margin: auto;
+  width: 100%;
+  max-width: 72rem;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+}
+.layout > * {
+  min-width: 0;
+}
+.identity,
+.address,
+.links,
+.links a,
+.compose,
+.compose button,
+.topics {
+  display: flex;
+  align-items: center;
+}
+.identity {
+  gap: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.identity img {
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 4px 15px #12352e14;
+}
+.identity p + p {
+  font-size: 13px;
+  color: #445263;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.identity span {
+  white-space: nowrap;
+}
+.identity span:not(:empty)::before {
+  content: "·";
+  margin-inline: 7px;
+}
+.contact h1 {
+  font-size: min(8.6vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.077em;
+  font-weight: 600;
+  margin: 32px 0 22px;
+}
+.contact h1 span {
+  color: #105c53;
+}
+.lead {
+  max-width: 26rem;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.55;
+  color: #354351;
+  letter-spacing: -0.02em;
+}
+.address {
+  margin: 36px 0 22px;
+  position: relative;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.address a {
+  font-size: clamp(16px, 1.55vw, 21px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.address button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #2038424a;
+}
+.address button:hover {
+  background: #fff9;
+}
+.address span {
+  position: absolute;
+  top: 100%;
+  font-size: 13px;
+  color: #105c53;
+}
+.links {
+  gap: 24px;
+}
+.links a {
+  font-size: 14px;
+  min-height: 44px;
+  color: #105c53;
+  gap: 4px;
+  font-weight: 600;
+}
+.contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.form {
+  padding: clamp(28px, 3.2vw, 48px);
+  border-radius: 32px;
+  background: #ffffffeb;
+  border: 1px solid #fff;
+  box-shadow:
+    0 20px 72px -28px #31473d36,
+    0 2px 8px #29322806;
+}
+.form legend {
+  font:
+    500 clamp(26px, 2vw, 32px)/1.2 var(--font-outfit),
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.topics {
+  margin-top: 18px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.topics span {
+  display: block;
+  cursor: pointer;
+  padding: 11px 16px;
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 1px #cbd5d1;
+  color: #3f4f51;
+  font-weight: 500;
+  font-size: 14px;
+}
+.topics span:hover {
+  background: #f1f6f4;
+}
+.topics input:checked + span {
+  background: #d9f2e9;
+  color: #10574c;
+  box-shadow: inset 0 0 0 1px #85c5b2;
+}
+.topics input:focus-visible + span {
+  outline: 2px solid #105c53;
+  outline-offset: 3px;
+}
+.form > label {
+  display: block;
+  margin-top: 25px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.form > label input,
+.form textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #b4bfbc;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 400;
+  background: transparent;
+}
+.form textarea {
+  resize: vertical;
+  min-height: 104px;
+}
+.form > label :is(input, textarea):focus {
+  outline: none;
+  border-color: #105c53;
+  box-shadow: 0 1px #105c53;
+}
+.form :is(input, textarea)::placeholder {
+  color: #657271;
+}
+.compose {
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 26px;
+}
+.compose select {
+  background: transparent;
+  font-size: 15px;
+  color: #105c53;
+  font-weight: 600;
+  min-height: 44px;
+  padding-right: 4px;
+}
+.compose button {
+  gap: 10px;
+  border-radius: 30px;
+  background: #101b27;
+  color: white;
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.compose button:hover {
+  background: #105c53;
+}
+.form > p {
+  margin-top: 14px;
+  color: #556461;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 580px;
+  }
+  .contact {
+    padding-top: 130px;
+  }
+  .contact h1 {
+    font-size: min(16vw, 92px);
+    margin-block: 24px 15px;
+  }
+  .address {
+    margin: 20px 0 16px;
+    gap: 6px;
+  }
+  .links {
+    gap: 18px;
+  }
+}
+@media (max-width: 520px) {
+  .form {
+    padding: 26px 20px;
+    border-radius: 24px;
+    margin-inline: -8px;
+  }
+  .topics {
+    gap: 6px;
+  }
+  .topics span {
+    font-size: 13px;
+    padding: 12px 11px;
+  }
+  .compose button {
+    padding: 0 14px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .compose select {
+    font-size: 14px;
+  }
+  .links {
+    gap: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .compose {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .compose button {
+    justify-content: center;
+  }
+  .identity {
+    gap: 9px;
+  }
+  .identity p + p {
+    font-size: 12px;
+  }
+  .links a {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact button,
+  .topics span {
+    transition: background-color 0.2s;
+  }
+  .form {
+    animation: arrive 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

@@ -1,63 +1,20 @@
 "use client"
 
+import { CuldaetAudio, CuldaetWebsite } from "@/components/culdaet-audio"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ExternalLink } from "lucide-react"
 import { notFound } from "next/navigation"
 import { motion } from "framer-motion"
+import { ProjectFacts } from "@/components/project-facts"
+import { ScoutCamCaseStudy } from "@/components/scout-cam-case-study"
+import { SnapcietCaseStudy } from "@/components/snapciet-case-study"
+import { YenDidiiAppCaseStudy } from "@/components/yendidii-app-case-study"
+import { YenDidiiWebsiteCaseStudy } from "@/components/yendidii-website-case-study"
 
 // This would ideally come from a CMS or a separate data file.
 // Integrating it here for the dynamic route structure based on the user's plan.
-const projectData = {
-  "snapciet": {
-    category: "APP DESIGN",
-    title: "Snapciet",
-    role: "UX/UI Design",
-    timeline: "2023 - Present",
-    heroImage: "/images/snapciet-hero.png",
-    link: "https://www.snapciet.com/",
-    responsibilities: [
-      "Research",
-      "UX/UI Design",
-      "Prototyping",
-      "Usability Testing"
-    ],
-    context: [
-      "Mobile Application",
-      "React Native (Frontend)",
-      "Supabase (Backend)",
-      "AI OCR Integration"
-    ],
-    overview: "Snapciet was born out of a need to simplify personal finance. The objective was to create an intuitive, fast, and highly accurate receipt scanning application that automatically categorizes expenses and tracks budgets, removing the friction from manual data entry.",
-    problem: "People struggle to maintain accurate expense records because manual entry is tedious, and existing generic OCR solutions often miscategorize localized receipt data or require too much manual correction.",
-    research: "To understand the target audience's pain points, I conducted interviews with 15 individuals who actively try to budget but consistently fail. The primary finding was that the 'moment of purchase' is the only reliable time data gets entered; if they have to wait until they are home, the receipt is lost or forgotten.",
-    design: "Based on the research, the core philosophy became 'Scan & Forget'. I designed a massive, undeniable floating action button as the primary interaction point. The color palette utilizes energetic greens and calm blues to evoke financial growth and stability without feeling corporate.",
-    nextProject: { name: "Yendidi", slug: "yendidi" }
-  },
-  "yendidi": {
-    category: "APP DESIGN",
-    title: "Yendidi",
-    role: "UX/UI Design",
-    timeline: "Coming Soon",
-    heroImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop",
-    link: "#",
-    responsibilities: [
-      "User Research",
-      "Interaction Design",
-      "Design System Creation"
-    ],
-    context: [
-      "Community Platform",
-      "Food Sharing",
-      "Local Networks"
-    ],
-    overview: "Yendidi is a conceptual food-sharing application connecting local communities to reduce food waste and combat food insecurity.",
-    problem: "Significant amounts of perfectly good food are wasted daily in households and local restaurants, while simultaneously, food insecurity remains a pressing issue in those exact same communities.",
-    research: "Initial research shows that people are willing to share excess food, but lack a trusted, local platform to facilitate the exchange safely and efficiently.",
-    design: "The UI focuses on warmth and community, utilizing warm orange and yellow tones. The interface heavily relies on geolocation routing to make sharing hyper-local and immediate.",
-    nextProject: { name: "Snapciet", slug: "snapciet" }
-  }
-}
+const projectData: Record<string, any> = {}
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -73,31 +30,49 @@ const stagger = {
 }
 
 export default function ProjectPage({ params }: { params: { project: string } }) {
-  const data = projectData[params.project as keyof typeof projectData]
+  if (params.project === "culdaet-website") return <CuldaetWebsite />
+  if (params.project === "culdaet-audio") return <CuldaetAudio />
+  if (params.project === "scout-cam") {
+    return <ScoutCamCaseStudy />
+  }
+
+  if (params.project === "snapciet") {
+    return <SnapcietCaseStudy />
+  }
+
+  if (params.project === "yendidi") {
+    return <YenDidiiAppCaseStudy />
+  }
+
+  if (params.project === "yendidii-website") {
+    return <YenDidiiWebsiteCaseStudy />
+  }
+
+  const data: any = projectData[params.project as keyof typeof projectData]
 
   if (!data) {
     notFound()
   }
 
   return (
-    <article className="relative pt-64 pb-24 px-6 md:px-12 xl:px-32 bg-white overflow-hidden">
-      
+    <article className="relative pt-60 md:pt-72 pb-24 px-6 md:px-12 bg-white overflow-hidden">
+
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-teal-50/40 rounded-full blur-3xl -z-10 -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-1/4 left-0 w-[400px] h-[400px] bg-purple-50/40 rounded-full blur-3xl -z-10 translate-y-1/2 -translate-x-1/2" />
 
-      <div className="max-w-5xl mx-auto w-full">
-        
+      <div className="max-w-7xl mx-auto w-full">
+
         {/* Header Section */}
-        <motion.header 
+        <motion.header
           {...fadeInUp}
-          className="mb-20"
+          className="mb-10"
         >
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 pb-12">
-            
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+
             {/* Title & Category */}
             <div>
-              <motion.p 
+              <motion.p
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
@@ -110,24 +85,22 @@ export default function ProjectPage({ params }: { params: { project: string } })
               </h1>
             </div>
 
-            {/* Meta Info (Role & Timeline) */}
-            <div className="flex gap-16 pb-1">
-              <div>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">My Role</p>
-                <p className="text-lg text-gray-900 font-light">{data.role}</p>
-              </div>
-              <div>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Timeline</p>
-                <p className="text-lg text-gray-900 font-light">{data.timeline}</p>
-              </div>
-            </div>
+
 
           </div>
-          <div className="border-t border-gray-200/60" />
         </motion.header>
 
+        <ProjectFacts
+          facts={[
+            { label: "Role", value: data.role },
+            { label: "Timeline", value: data.timeline },
+            { label: "Platform", value: data.platform },
+            { label: "Team", value: data.team },
+          ]}
+        />
+
         {/* Hero Image Section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
@@ -142,145 +115,109 @@ export default function ProjectPage({ params }: { params: { project: string } })
            />
         </motion.div>
 
-        {/* Responsibilities & Context Section */}
-        <motion.div 
-          variants={stagger}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-32"
-        >
-          <motion.div variants={fadeInUp} className="bg-gray-50/50 rounded-3xl p-10 border border-gray-100/50 backdrop-blur-sm">
-            <h3 className="text-sm font-bold text-teal-600 uppercase tracking-widest mb-8 flex items-center gap-3">
-              Responsibilities
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {data.responsibilities.map((item, index) => (
-                <li key={index} className="flex items-center text-gray-700 font-light text-base">
-                  <div className="w-1.5 h-1.5 rounded-full bg-teal-400/50 mr-4" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-          
-          <motion.div variants={fadeInUp} className="bg-gray-50/50 rounded-3xl p-10 border border-gray-100/50 backdrop-blur-sm">
-            <h3 className="text-sm font-bold text-teal-600 uppercase tracking-widest mb-8 flex items-center gap-3">
-              Project Context
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {data.context.map((item, index) => (
-                <li key={index} className="flex items-center text-gray-700 font-light text-base">
-                  <div className="w-1.5 h-1.5 rounded-full bg-teal-400/50 mr-4" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </motion.div>
+        {/* Content Section */}
+        <div className="max-w-6xl mx-auto space-y-32">
 
-        {/* Main Narratives Section */}
-        <div className="space-y-32">
-          
-          {/* Overview */}
-          <motion.section 
-             variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true }}
-          >
-            <h2 className="text-xl md:text-2xl text-gray-700 mb-8 tracking-tight">
-              Project <span className="font-semibold text-gray-900 border-b-2 border-teal-400/30">Overview</span>
-            </h2>
-            <p className="text-xl text-gray-600 font-light leading-relaxed">
-              {data.overview}
-            </p>
-            <div className="mt-12 border-t border-gray-200/60" />
-          </motion.section>
-
-          {/* Problem */}
-          <motion.section 
+          {/* Summary / Meta Info Section */}
+          <motion.section
             variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true }}
           >
-            <h2 className="text-xl md:text-2xl text-gray-700 mb-8 tracking-tight">
-              The <span className="font-semibold text-gray-900 border-b-2 border-red-400/30">Challenge</span>
-            </h2>
-            <div className="bg-red-50/30 p-8 rounded-2xl">
-              <p className="text-xl text-gray-700 font-light leading-relaxed italic">
-                {data.problem}
-              </p>
+            <h2 className="text-[36px] leading-tight md:text-[40px] font-medium font-outfit tracking-tight text-gray-900 border-b border-gray-200 pb-4 mb-12">Summary</h2>
+
+            <div className="flex flex-col md:flex-row gap-16">
+              {/* Left Column - Overview & Context */}
+              <div className="max-w-4xl flex-1 space-y-12">
+                <div>
+                  <h3 className="text-[13px] font-bold text-gray-400 uppercase tracking-widest mb-4">Overview</h3>
+                  <p className="text-[17px] text-gray-600 font-light leading-relaxed">
+                    {data.overview}
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-[13px] font-bold text-gray-400 uppercase tracking-widest mb-4">Context & Problem</h3>
+                  <p className="text-[17px] text-gray-600 font-light leading-relaxed">
+                    {data.problem}
+                  </p>
+                </div>
+              </div>
             </div>
           </motion.section>
 
-          {/* Visual Showcase - Large & Artistic */}
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="group relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-tr from-teal-50 to-purple-50 rounded-[40px] -rotate-1 group-hover:rotate-0 transition-transform duration-700 -z-10" />
-            <div className="relative w-full aspect-[16/10] rounded-[40px] overflow-hidden border border-white/50 shadow-xl bg-white/40 flex items-center justify-center p-12">
-               <div className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-teal-100 flex items-center justify-center mx-auto mb-6 text-teal-600">
-                    <Image src="/logo.png" alt="Logo" width={32} height={32} className="opacity-50 grayscale" />
+          {/* Impact Stats */}
+          {data.impact && (
+            <motion.section
+              variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true }}
+              className="py-16 border-t border-b border-gray-100"
+            >
+              <h3 className="text-[13px] font-bold text-gray-400 uppercase tracking-widest mb-10 text-center">Impact</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                {data.impact.map((stat: any, i: number) => (
+                  <div key={i}>
+                    <p className="text-5xl font-light text-teal-600 mb-4">{stat.metric}</p>
+                    <p className="text-[13px] text-gray-500 uppercase tracking-wider font-semibold">{stat.label}</p>
                   </div>
-                  <span className="text-gray-400 font-medium tracking-[0.3em] text-sm uppercase">Snapciet Wireframes</span>
-               </div>
-            </div>
-          </motion.div>
+                ))}
+              </div>
+            </motion.section>
+          )}
 
-           {/* Research */}
-           <motion.section 
-            variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true }}
-           >
-            <h2 className="text-xl md:text-2xl text-gray-700 mb-8 tracking-tight">
-              Research & <span className="font-semibold text-gray-900 border-b-2 border-teal-400/30">Insights</span>
-            </h2>
-            <p className="text-xl text-gray-600 font-light leading-relaxed">
-              {data.research}
-            </p>
-            <div className="mt-12 border-t border-gray-200/60" />
-          </motion.section>
+          {/* Dynamic Content Sections */}
+          {data.sections?.map((section: any, idx: number) => (
+            <motion.section
+              key={idx}
+              variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: "-100px" }}
+              className="space-y-12 pt-16 border-t border-gray-100"
+            >
+              <div className="max-w-5xl">
+                <h2 className="text-[36px] leading-tight md:text-[40px] font-medium font-outfit tracking-tight text-gray-900 mb-6">{section.title}</h2>
+                {section.intro && (
+                  <p className="text-[17px] text-gray-600 font-light leading-relaxed mb-12">
+                     {section.intro}
+                  </p>
+                )}
+              </div>
 
-           {/* Design Approach */}
-           <motion.section 
-            variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true }}
-           >
-            <h2 className="text-xl md:text-2xl text-gray-700 mb-8 tracking-tight">
-              Design & <span className="font-semibold text-gray-900 border-b-2 border-purple-400/30">Execution</span>
-            </h2>
-            <p className="text-xl text-gray-600 font-light leading-relaxed">
-              {data.design}
-            </p>
-            <div className="mt-12 border-t border-gray-200/60" />
-          </motion.section>
+              <div className="space-y-24">
+                {section.contentBlocks.map((block: any, bIdx: number) => (
+                  <div key={bIdx} className="space-y-8">
+                     <div className="max-w-5xl">
+                       <h3 className="text-2xl font-medium font-outfit tracking-tight text-gray-900 mb-4">{block.heading}</h3>
+                       {block.text.split('\n\n').map((paragraph: string, pIdx: number) => (
+                         <p key={pIdx} className="text-[17px] text-gray-600 font-light leading-relaxed mb-4">
+                           {paragraph}
+                         </p>
+                       ))}
+                     </div>
 
-          {/* Final Design Image */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative w-full aspect-[4/3] rounded-[40px] overflow-hidden shadow-2xl bg-gray-900 flex items-center justify-center"
-          >
-             <div className="absolute inset-0 bg-gradient-to-b from-black/0 to-black/40" />
-             <span className="relative z-10 text-white/50 font-bold tracking-[0.4em] text-lg uppercase">Final Interface Design</span>
-          </motion.div>
+                     {block.imageCaption && (
+                       <div className="w-full aspect-[16/9] md:aspect-[21/9] bg-gray-50 rounded-3xl border border-gray-100/60 shadow-sm flex flex-col items-center justify-center overflow-hidden relative group mt-12">
+                          <span className="text-gray-400 font-semibold tracking-[0.2em] text-xs uppercase relative z-10 px-4 text-center">
+                            {block.imageCaption}
+                          </span>
+                       </div>
+                     )}
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+          ))}
 
-          {/* External Link Callout */}
+          {/* External Link */}
           {data.link !== "#" && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               className="pt-10 flex flex-col items-center"
             >
-              <a 
-                href={data.link} 
-                target="_blank" 
+              <a
+                href={data.link}
+                target="_blank"
                 rel="noreferrer"
-                className="group relative px-10 py-5 rounded-full overflow-hidden flex items-center gap-3 transition-all duration-300"
+                className="group relative px-8 py-4 rounded-full border border-gray-200 hover:border-teal-500 flex items-center gap-3 transition-all duration-300 hover:shadow-md bg-white hover:bg-teal-50"
               >
-                <div className="absolute inset-0 bg-gray-900 group-hover:bg-teal-600 transition-colors" />
-                <span className="relative text-white font-bold text-lg">Launch Project Website</span>
-                <ExternalLink size={20} className="relative text-white group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                <span className="text-gray-900 group-hover:text-teal-700 font-medium transition-colors">Launch Project Website</span>
+                <ExternalLink size={18} className="text-gray-400 group-hover:text-teal-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
               </a>
             </motion.div>
           )}
@@ -288,15 +225,15 @@ export default function ProjectPage({ params }: { params: { project: string } })
         </div>
 
         {/* Up Next - Major Section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mt-64 pt-32 text-center"
+          className="mt-24 pt-16 text-center"
         >
            <p className="text-sm font-bold text-gray-400 uppercase tracking-[0.3em] mb-12">Next Project</p>
-           
-           <Link 
+
+           <Link
             href={`/work/${data.nextProject.slug}`}
             className="group inline-flex flex-col items-center"
            >

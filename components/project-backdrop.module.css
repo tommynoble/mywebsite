@@ -1,0 +1,54 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(black 5%, rgb(0 0 0 / 75%) 32%, transparent 96%);
+  background-color: var(--project-tint);
+  background-image: var(--project-light);
+}
+.wash {
+  color: var(--project-glow);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --entry: 85%;
+  --exit: -65%;
+}
+.wash[data-reverse="true"] {
+  --entry: -85%;
+  --exit: 65%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop { transition: background-color 1.25s ease-in-out; }
+  .wash::before, .wash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .wash::before {
+    background: radial-gradient(ellipse 48% 70% at center, currentColor, transparent 100%);
+    animation: sweep 1.65s cubic-bezier(.23,.62,.32,1) both;
+  }
+  .wash::after {
+    background:
+      radial-gradient(ellipse 42% 55% at 75% 34%, currentColor, transparent),
+      radial-gradient(ellipse 30% 34% at 25% 85%, currentColor, transparent);
+    animation: bloom 1.6s ease-out both, drift 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes sweep {
+  0% { transform: translate(var(--entry), 22%) rotate(-18deg); opacity: 0; }
+  32% { opacity: .54; }
+  100% { transform: translate(var(--exit), -18%) rotate(15deg); opacity: 0; }
+}
+@keyframes bloom {
+  from { opacity: 0; }
+  to { opacity: .38; }
+}
+@keyframes drift {
+  from { transform: translate(7%, 12%) scale(1.28); }
+  to { transform: translate(-15%, -13%) scale(1.45); }
+}

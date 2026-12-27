@@ -1,0 +1,117 @@
+.footer {
+  margin-top: clamp(3.5rem, 7vw, 7rem);
+  padding: clamp(4rem, 7.5vw, 8rem) clamp(1.5rem, 5vw, 3rem) 2rem;
+  border-radius: clamp(1.75rem, 4vw, 4rem) clamp(1.75rem, 4vw, 4rem) 0 0;
+  color: #fffcf6;
+  background:
+    radial-gradient(ellipse 65% 110% at 4% 0%, #297465, transparent 85%),
+    radial-gradient(ellipse 60% 90% at 90% 110%, #794952, transparent 95%),
+    radial-gradient(ellipse 45% 85% at 103% 8%, #605079, transparent 95%),
+    linear-gradient(120deg, #173e3c, #243638 44%, #443546);
+}
+.footer .base img {filter: invert(1)}
+.footer .base {color: #faf4ed}
+.footer .base a {color: white}
+.compact {
+  padding: 0 clamp(1.5rem, 5vw, 3rem) 2rem;
+  color: #101b27;
+}
+.compact > div {
+  max-width: 72rem;
+}
+.compact .base {
+  border-color: #172b352b;
+  margin-top: 0;
+}
+.status {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a2f3ce;
+  box-shadow: 0 0 0 5px #a2f3ce18;
+}
+.title {
+  font-size: clamp(3.9rem, 8.6vw, 7.25rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+.title span {
+  color: #b0f3dd;
+}
+.links {
+  border-top: 1px solid #ffffff40;
+}
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid #ffffff40;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+.row svg:first-child {
+  color: #b0f3dd;
+  stroke-width: 1.7;
+}
+.row svg:last-child {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+}
+.row:is(:hover, :focus-visible, [aria-expanded="true"]) svg:last-child {
+  background: #b0f3dd;
+  border-color: transparent;
+  color: #132e2c;
+}
+.row[aria-expanded="true"] svg:last-child {
+  transform: rotate(45deg);
+}
+.base {
+  margin-top: clamp(3rem, 6vw, 6rem);
+  border-top: 1px solid #ffffff40;
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: #394958;
+  font-size: 0.875rem;
+}
+.base a {
+  margin-left: auto;
+  color: #105c53;
+}
+@media (max-width: 767px) {
+  .title {
+    font-size: min(19vw, 6rem);
+  }
+  .row {
+    padding: 1rem 0;
+  }
+  .base {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .base img {
+    width: 105px;
+  }
+  .base span {
+    order: 3;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row svg:last-child {
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      transform 0.25s;
+  }
+}

@@ -1,81 +1,76 @@
-"use client"
-
-import Link from "next/link"
 import Image from "next/image"
-import { Mail, Linkedin, Download, Dribbble, Heart } from "lucide-react"
+import { existsSync } from "node:fs"
+import { join } from "node:path"
+import {
+  Linkedin,
+  Download,
+  ArrowUp,
+  ArrowUpRight,
+  Mail,
+  Plus,
+} from "lucide-react"
+import { MailMeButton } from "./mail-me-button"
+import styles from "./footer.module.css"
 
-export function Footer() {
-  const connectLinks = [
-    { 
-      icon: Mail, 
-      href: "mailto:thomas@thomasboye.com", 
-      label: "Mail me",
-      color: "text-red-400"
-    },
-    { 
-      icon: Linkedin, 
-      href: "https://linkedin.com/in/thomasboye", 
-      label: "LinkedIn",
-      color: "text-blue-400"
-    },
-    { 
-      icon: Download, 
-      href: "/resume.pdf", 
-      label: "Resume",
-      color: "text-green-400"
-    },
-    { 
-      icon: Dribbble, 
-      href: "https://dribbble.com/thomasboye", 
-      label: "Dribbble",
-      color: "text-pink-400"
-    },
-  ]
-
+export function Footer({ compact = false }: { compact?: boolean }) {
+  const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"))
   return (
-    <footer className="bg-gradient-connect text-white py-20">
-      <div className="max-w-5xl mx-auto px-6">
-        {/* Main heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-light leading-tight whitespace-normal mb-8">
-            Let&apos;s connect
-          </h2>
-        </div>
-
-        {/* Connect cards */}
-        <div className="flex flex-wrap justify-center gap-6 mb-16">
-          {connectLinks.map((link) => {
-            const IconComponent = link.icon
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="flex items-center gap-3 px-6 py-4 bg-black hover:bg-gray-900 border border-white/20 rounded-2xl transition-all duration-300 group min-w-[160px]"
-                aria-label={link.label}
+    <footer className={compact ? styles.compact : styles.footer}>
+      <div className="mx-auto max-w-[65rem]">
+        {!compact && (
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+            <div>
+              <p className="mb-6 flex items-center gap-3 text-sm font-medium text-white">
+                <span className={styles.status} aria-hidden />
+                Available for product design roles
+              </p>
+              <h2 className={styles.title}>
+                Let’s
+                <br />
+                connect<span>.</span>
+              </h2>
+            </div>
+            <div className={styles.links}>
+              <MailMeButton className={styles.row}>
+                <Mail aria-hidden />
+                Email me
+                <Plus aria-hidden />
+              </MailMeButton>
+              <a
+                className={styles.row}
+                href="https://www.linkedin.com/in/thomas-boye-asante-6241a7145"
+                target="_blank"
+                rel="noreferrer"
               >
-                <IconComponent size={32} className={link.color} strokeWidth={1.5} />
-                <span className="text-white font-medium">{link.label}</span>
-              </Link>
-            )
-          })}
-        </div>
-
-        {/* Bottom branding */}
-        <div className="text-center">
-
-          <div className="flex items-center justify-center gap-1 text-white/70 text-sm mb-4">
-            <span>Handmade with</span>
-            <Heart size={14} className="text-red-500 fill-current" />
+                <Linkedin aria-hidden /> LinkedIn <ArrowUpRight aria-hidden />
+              </a>
+              {hasResume && (
+                <a
+                  className={styles.row}
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Download aria-hidden /> Résumé <ArrowUpRight aria-hidden />
+                </a>
+              )}
+            </div>
           </div>
-          <div className="flex justify-center">
-            <Image 
-              src="/images/about/sign.png" 
-              alt="Thomas Boye Signature" 
-              width={150} 
-              height={50}
-              className="object-contain"
-            />
-          </div>
+        )}
+        <div className={styles.base}>
+          <Image
+            src="/images/about/sign.png"
+            alt="Thomas Boye signature"
+            width={132}
+            height={66}
+          />
+          <span>© {new Date().getFullYear()} Thomas Boye Asante</span>
+          <a
+            href="#main-content"
+            className="inline-flex min-h-11 items-center gap-2 hover:underline"
+          >
+            Back to top <ArrowUp size={16} aria-hidden />
+          </a>
         </div>
       </div>
     </footer>
