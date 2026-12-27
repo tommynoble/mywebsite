@@ -9,7 +9,7 @@ const titles: Record<string, { title: string; description: string }> = {
   "culdaet-audio": { title: "Voc Ryder | Culdaet Audio", description: "Designing vocal plug-in interfaces that let engineers see and control automated gain changes." },
   "scout-cam": { title: "Scout Cam", description: "How I designed a mobile product that turns grassroots football footage into highlights and safe scout discovery." },
   yendidi: { title: "YenDidii App", description: "Designing and shipping a shared dining app for guests and hosts. Explore five Figma prototype flows, wireframes and the design system." },
-  "yendidii-website": { title: "YenDidii Website", description: "How I shaped a website that invites people to a stranger's table and helps home cooks host them." },
+  "yendidii-website": { title: "YenDidii Website", description: "How I went from helping design the YenDidii iOS app to designing and building its public website for App Store submission." },
   snapciet: { title: "Snapciet", description: "How I turned paper receipts into a simple, organized record of spending." },
 }
 
@@ -29,7 +29,7 @@ export default function ProjectLayout({
     <div className={styles.project} data-project={params.project}>
       <ProjectBackdrop project={params.project} />
       {/* Absolute Back Button */}
-      <div className={`pointer-events-none absolute inset-x-0 z-40 ${params.project === "yendidi" ? "top-32 md:top-40" : "top-[197px] md:top-[244px]"}`}>
+      <div className={`pointer-events-none absolute inset-x-0 z-40 ${["yendidi", "yendidii-website"].includes(params.project) ? "top-32 md:top-40" : "top-[197px] md:top-[244px]"}`}>
         <div className="mx-auto w-full max-w-[1248px] px-6 md:px-12">
           <Link
             href="/work"

@@ -9,7 +9,7 @@ const projects = [
   ["sport", "Scout Cam", "Mobile prototype", "Helping scouts find players while families control visibility.", "scout-cam"],
   ["web", "Culdaet Audio", "Website", "Guiding producers from a recording problem to the right plug-in.", "culdaet-website"],
   ["finance", "Snapciet", "Web app", "Tracking receipt scans and correcting errors in one place.", "snapciet"],
-  ["host", "YenDidii", "Website", "Introducing the dining experience to guests and home cooks.", "yendidii-website"],
+  ["host", "YenDidii", "Website", "After helping design the app, I built its public website for the App Store submission.", "yendidii-website"],
 ] as const
 
 function Phone({file,side}: {file:string,side:string}) {

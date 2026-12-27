@@ -1,472 +1,587 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useRef, useEffect, useState, type ReactNode } from "react"
+import { Plus_Jakarta_Sans } from "next/font/google"
+import styles from "./yendidii-web.module.css"
+import { siteIcons } from "./yendidii-site-icons"
 import Image from "next/image"
 import Link from "next/link"
-import { motion, useReducedMotion } from "framer-motion"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { Play, ZoomIn, X, ArrowRight, ArrowUpRight } from "lucide-react"
 import { ProjectFacts } from "@/components/project-facts"
-import { FlowSketch, HomeSketch, HostSketch, MobileSketch, PositioningSketch } from "@/components/yendidii-sketches"
+import { HomeSketch, HostSketch, MobileSketch } from "@/components/yendidii-sketches"
 
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"] })
+const design = "S3aSGaoNuHHIVsPFn8PPUM/Yendidii-Site"
+const figma = "https://www.figma.com/design/" + design + "?node-id=0-1"
 const shot = (name: string) => `/images/yendidii-website/${name}.jpg`
 
-const facts = [
-  { label: "Role", value: "Product Designer" },
-  { label: "Timeline", value: "May to November 2026" },
-  { label: "Platform", value: "Responsive website" },
-  { label: "Built with", value: "HTML, CSS, JavaScript" },
-  { label: "Status", value: "Website and iOS app live" },
-]
-
-const scope = [
-  { value: "7", label: "Public pages" },
-  { value: "2", label: "Audiences" },
-  { value: "5", label: "Training modules" },
-  { value: "1", label: "Earnings calculator" },
-]
-
-const audiences = [
-  {
-    title: "Guest",
-    question: "What is this, is it safe, and how do I get a seat?",
-    answer: "A clear promise, three steps, real dishes and visible prices, dates and seats.",
-  },
-  {
-    title: "Host",
-    question: "Is this worth my time, and what will I have to do?",
-    answer: "An earnings estimate, plain requirements and a training path before approval.",
-  },
-]
-
-const sitemap = [
-  { page: "Home", job: "Explain the idea and split guests from hosts" },
-  { page: "Become a Host", job: "Show the path, the earnings and the requirements" },
-  { page: "Host Academy", job: "Teach food safety and hosting, then test it" },
-  { page: "Support", job: "Answer common questions and take requests" },
-  { page: "Privacy and Terms", job: "Make the rules easy to find before anyone pays" },
-  { page: "404", job: "Bring lost visitors back into the site" },
-]
-
-const wording = [
-  { before: "Taste the neighborhood.", after: "Pull up a chair at a Ghanaian table." },
-  { before: "The Premier Foodsharing Marketplace", after: "Dine-in at a host's home" },
-  { before: "Hungry neighbors", after: "Guests" },
-  { before: "Eaters and cooks", after: "Guests and hosts" },
-  { before: "Order and cart", after: "Reserve a seat" },
-]
-
-const goals = [
-  "Explain home-hosted dining in one scroll.",
-  "Send guests and hosts to the right next step.",
-  "Build trust before asking anyone to book or apply.",
-  "Be clear about food safety, payment and what happens at the table.",
-]
-
-const discovery = [
-  { area: "Booking", found: "Guests book a seat, and bookings are final because hosts buy fresh ingredients for each one.", change: "Date, price and seats left became core content, so people can decide with confidence." },
-  { area: "Food safety", found: "Hosts are responsible for hygiene, are reviewed before approval and work under Ghana's food safety rules.", change: "I gave requirements and the Host Academy a visible place instead of hiding them in the terms." },
-  { area: "Allergies", found: "Allergies and dietary needs stay private and are shared only with the host a guest books.", change: "I put allergies inside the reserve step, where the guest actually needs to think about them." },
-  { area: "Payments", found: "Payments run through Paystack, with mobile money and card.", change: "Secure payment moved into the hero, because paying a stranger is an early worry." },
-  { area: "Privacy", found: "A host's address is shared only with confirmed guests.", change: "The site talks about neighborhoods and distance, and never needs to show a home address." },
-  { area: "Version 1", found: "The site said cooks, eaters and orders, while the product had moved to hosts, guests and gatherings.", change: "This became the main problem to solve, and it led directly to the repositioning." },
-]
-
-const assumptions = [
-  "Trust is the biggest barrier for a first-time guest.",
-  "Hosts want to understand earnings before they read the requirements.",
-  "Most visitors will arrive on a phone.",
-]
-
-const order = [
-  { part: "Promise", why: "Say what YenDidii is before anything else." },
-  { part: "How it works", why: "Remove the confusion an unfamiliar idea creates." },
-  { part: "For guests", why: "Sell the feeling of being welcomed." },
-  { part: "For hosts", why: "Give the supply side its own clear moment." },
-  { part: "Map", why: "Make the idea feel local and real." },
-  { part: "Call to action", why: "Offer one next step to both audiences." },
-]
-
-const africanColours = [
-  { name: "Terracotta", hex: "#C25327", text: "#FFFFFF", why: "The red earth and clay found across Africa, from village walls to the pots food is cooked in." },
-  { name: "Gold", hex: "#FFB300", text: "#3D251E", why: "Warmth, sunlight and celebration, and a colour that runs through Ghanaian kente." },
-  { name: "Journey green", hex: "#2F6B54", text: "#FFFFFF", why: "The land and growth. With red and gold, it echoes the pan-African colours on Ghana's flag." },
-]
-
-const supportColours = [
-  { name: "Deep clay", hex: "#9C3F12", why: "Buttons and emphasis" },
-  { name: "Blush", hex: "#F8E4DD", why: "Soft page colour" },
-  { name: "Cream", hex: "#FBF5F2", why: "Calm reading surface" },
-  { name: "Brown ink", hex: "#3D251E", why: "Text, warmer than black" },
-]
-
-const skills = ["Product positioning", "Product discovery", "Information architecture", "User flows", "Wireframing", "Content design", "Landing page design", "Responsive design", "Conversion design", "Visual design", "Front-end build"]
-const tools = ["HTML", "CSS", "JavaScript", "Supabase", "Vercel"]
-const next = [
-  "Test the home page and host path with real guests and hosts in Ghana.",
-  "Measure where visitors drop off between the website and the App Store.",
-  "Move the design into Figma as a shared system for the website and the app.",
-]
-
-const body = "text-[18px] font-light leading-relaxed text-gray-600"
+const body = "text-[18px] leading-relaxed text-[#67493F]"
 const eyebrow = "text-[12px] font-bold uppercase tracking-[0.2em] text-[#9C3F12]"
 
-function useReveal() {
-  const reduce = useReducedMotion()
-  return reduce
-    ? { initial: false as const, animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
-    : {
-        initial: { opacity: 0, y: 24 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: "-60px" },
-        transition: { duration: 0.6, ease: "easeOut" },
-      }
-}
+const screens = [
+  ["index", "Home", "I led with a shared table and showed what guests can book before asking them to download the app."],
+  ["become-cook", "Become a host", "I put the earnings estimate and hosting requirements in one place so cooks can weigh the commitment."],
+  ["cook-training", "Host Academy", "I split training into five modules and kept progress visible as hosts move through the course."],
+  ["support", "Support", "I gave guests and hosts a place to ask for help outside the app."],
+  ["privacy-policy", "Privacy policy", "I used short sections to make specific data practices easier to find."],
+  ["terms", "Terms of service", "I kept the legal pages consistent so readers can move between them without relearning the layout."],
+  ["404", "Page not found", "I gave visitors two ways forward when a link breaks. They can return home or reach support."],
+  ["admin", "Admin sign-in", "Only the sign-in screen is shown here. The admin workspace stays private."],
+]
 
-function Browser({ src, alt, width, height, caption, priority }: { src: string; alt: string; width: number; height: number; caption?: string; priority?: boolean }) {
+function DesignViewer() {
+  const [index, setIndex] = useState(0)
+  const [mode, setMode] = useState("desktop")
+  useEffect(() => { if (window.matchMedia("(max-width: 650px)").matches) setMode("mobile") }, [])
+  const [file, name, note] = screens[index]
+  const mobile = mode === "mobile"
+  const width = mobile ? 390 : 1440
+  const height = mobile
+    ? [8156,11188,3277,2501,7372,5262,1798,972][index]
+    : [5758,6842,1569,1996,4987,3607,1305,1028][index]
   return (
-    <figure>
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_24px_48px_-24px_rgba(61,37,30,0.4)]">
-        <div aria-hidden className="flex h-9 items-center gap-1.5 border-b border-gray-200 bg-[#FBF5F2] px-4">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#EBD6CC]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#EBD6CC]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#EBD6CC]" />
+    <section id="designs" className={styles.viewer+" "+jakarta.className} aria-labelledby="design-title">
+      <p className={eyebrow}>06 / 08 pages · 16 layouts</p>
+      <h2 id="design-title">Explore the website</h2>
+      <p className={body}>Scroll inside each design to see the full page, or open the Figma file to inspect the layers and prototype flows.</p>
+      <div className={styles.controls}>
+        <select aria-label="Website page" value={index} disabled={mode === "figma"} onChange={e => setIndex(Number(e.target.value))}>
+          {screens.map(([id, title], i) => <option key={id} value={i}>0{i+1} / {title}</option>)}
+        </select>
+        <div role="group" aria-label="Preview format">
+          {["Desktop","Mobile","Figma"].map(label => <button key={label} type="button" aria-pressed={mode===label.toLowerCase()} onClick={()=>setMode(label.toLowerCase())}>{label}</button>)}
         </div>
-        <Image src={shot(src)} alt={alt} width={width} height={height} priority={priority} sizes="(max-width: 768px) 100vw, 1000px" className="h-auto w-full" />
       </div>
-      {caption ? <figcaption className="mt-3 text-sm leading-relaxed text-gray-500">{caption}</figcaption> : null}
-    </figure>
+      <div className={styles.stage} data-mode={mode}>
+        {mode==="figma" ? <iframe title="YenDidii website design file" allowFullScreen src={"https://embed.figma.com/design/"+design+"?node-id=0-1&embed-host=thomasboyeasante"} /> :
+          <div className={styles.scroll} key={file+mode} tabIndex={0} role="region" aria-label={name+" full page design"}>
+            <Image src={shot("layouts/" + file + width)} alt={name + " page of the YenDidii website"} width={width} height={height} unoptimized />
+          </div>}
+      </div>
+      <div className={styles.caption}>
+        <p aria-live="polite">{mode==="figma" ? "Choose Present in Figma to explore the desktop and mobile flows. If access is restricted, switch back to the local layouts." : note}</p>
+        <a href={figma} target="_blank" rel="noreferrer">Open in Figma <ArrowUpRight size={17} aria-hidden /></a>
+      </div>
+    </section>
   )
 }
 
-function Mobile({ src, alt, height, label }: { src: string; alt: string; height: number; label: string }) {
-  return (
-    <figure>
-      <div className="relative aspect-[390/844] overflow-hidden rounded-[1.5rem] border-[5px] border-[#3D251E] bg-white shadow-[0_16px_32px_-14px_rgba(61,37,30,0.55)]">
-        <Image src={shot(src)} alt={alt} width={390} height={height} sizes="(max-width: 768px) 70vw, 280px" className="h-auto w-full" />
-      </div>
-      <figcaption className="mt-3 text-center text-sm font-medium text-gray-600">{label}</figcaption>
-    </figure>
-  )
-}
+const sections = [
+  ["story", "Icons & cards"],
+  ["prototype", "Prototyping"],
+  ["foundations", "Foundations"],
+  ["components", "Components"],
+  ["wireframes", "Wireframes"],
+  ["designs", "Explore the website"],
+  ["handoff", "Handoff"],
+]
 
-function Chapter({ number, title, intro, children }: { number: string; title: string; intro: string; children: ReactNode }) {
-  const reveal = useReveal()
+const boards = [
+  ["Colour & type", "2-15"],
+  ["Components & states", "2-67"],
+  ["Responsive layout", "2-109"],
+  ["Accessibility checks", "2-137"],
+]
+
+const action = "inline-flex items-center justify-center gap-2 rounded-full bg-[#963b17] px-5 py-3 text-sm font-semibold text-white hover:bg-[#752d12]"
+const link = "inline-flex items-center gap-1 py-3 text-sm font-semibold text-teal-800 hover:underline"
+const copy = "max-w-[730px] text-lg leading-relaxed text-slate-600"
+const label = "text-xs uppercase font-bold tracking-[.15em] text-[#963b17]"
+
+function Chapter({ index, title, intro, children }: { index: number; title: string; intro: string; children: ReactNode }) {
   return (
-    <section className="space-y-14 border-t border-gray-100 pt-16">
-      <motion.div {...reveal}>
-        <p className={`${eyebrow} mb-4`}>Chapter {number}</p>
-        <h2 className="mb-6 border-b border-gray-200 pb-4 font-outfit text-[36px] leading-tight md:text-[40px] font-medium tracking-tight text-gray-900">{title}</h2>
-        <p className={`${body} max-w-4xl`}>{intro}</p>
-      </motion.div>
+    <section id={sections[index][0]} className="scroll-mt-32 border-t border-slate-200 py-14 md:py-20">
+      <p className={label}>0{index + 1} / {sections[index][1]}</p>
+      <h2 className="mb-4 mt-3 text-3xl font-semibold tracking-tight md:text-[42px] md:leading-tight">{title}</h2>
+      <p className={copy + " mb-8"}>{intro}</p>
       {children}
     </section>
   )
 }
 
-function Decision({ title, why, children, visual }: { title: string; why: string; children: ReactNode; visual: ReactNode }) {
-  const reveal = useReveal()
+function Live({ node, title, prototype = false }: { node: string; title: string; prototype?: boolean }) {
+  const [open, setOpen] = useState(false)
+  const path = (prototype ? "/proto/" : "/design/") + design + "?node-id=" + node +
+    (prototype ? "&page-id=0%3A1&starting-point-node-id=" + node.replace("-", "%3A") + "&scaling=scale-down&content-scaling=fixed" : "")
   return (
-    <motion.div {...reveal} className="space-y-6">
-      <h3 className="border-b border-gray-200 pb-3 font-outfit text-2xl font-medium tracking-tight text-gray-900">{title}</h3>
-      <p className={`${body} max-w-4xl`}>{children}</p>
-      <p className="max-w-4xl border-l-2 border-[#C25327] pl-4 text-[17px] leading-relaxed text-gray-700">
-        <span className="font-semibold text-gray-900">Why: </span>
-        {why}
-      </p>
-      {visual}
-    </motion.div>
+    <div className="mt-5">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <button type="button" className={action} aria-expanded={open} onClick={() => setOpen(!open)}>
+          {!open && <Play size={15} aria-hidden />}
+          {open ? "Close preview" : prototype ? "Play prototype" : "Load live design"}
+        </button>
+        <a href={"https://www.figma.com" + path} target="_blank" rel="noreferrer" className={link}>
+          {prototype ? "Open full screen" : title + " in Figma"} <ArrowUpRight size={16} aria-hidden />
+        </a>
+      </div>
+      {open && <iframe title={"YenDidii · " + title} allowFullScreen className="mt-4 h-[min(78vh,820px)] w-full rounded-2xl border bg-stone-100"
+        src={"https://embed.figma.com" + path + "&embed-host=thomasboyeasante&viewport-controls=true"} />}
+    </div>
+  )
+}
+
+const palette = [
+  [
+    "Ink",
+    "#3D251E"
+  ],
+  [
+    "Body",
+    "#7A5C53"
+  ],
+  [
+    "Cream",
+    "#FBF5F2"
+  ],
+  [
+    "White",
+    "#FFFFFF"
+  ],
+  [
+    "Blush",
+    "#F8E4DD"
+  ],
+  [
+    "Brand",
+    "#C25327"
+  ],
+  [
+    "Action",
+    "#9C3F12"
+  ],
+  [
+    "Green",
+    "#2F6B54"
+  ],
+  [
+    "Mint",
+    "#E6F3EC"
+  ],
+  [
+    "Line",
+    "#EBD6CC"
+  ],
+  [
+    "Yellow",
+    "#FFB300"
+  ],
+  [
+    "Soft",
+    "#FFF1EC"
+  ]
+]
+const specimens = [
+  [
+    "Pull up a chair at a Ghanaian table.",
+    "Display   /   52.8 px"
+  ],
+  [
+    "A welcoming home dining experience.",
+    "Section   /   36.8 px"
+  ],
+  [
+    "Find a gathering near you, reserve a seat, and eat at the host’s table.",
+    "Body   /   18 px"
+  ],
+  [
+    "Download App",
+    "Label   /   14.4 px"
+  ]
+]
+const variants = [
+  [
+    [
+      "Default",
+      "Contact support"
+    ],
+    [
+      "Hover",
+      "Contact support"
+    ],
+    [
+      "Pressed",
+      "Contact support"
+    ],
+    [
+      "Focus",
+      "Contact support"
+    ],
+    [
+      "Loading",
+      "Sending…"
+    ],
+    [
+      "Disabled",
+      "Contact support"
+    ]
+  ],
+  [
+    [
+      "Default",
+      "Email address"
+    ],
+    [
+      "Focus",
+      "Email address"
+    ],
+    [
+      "Filled",
+      "guest@example.com"
+    ],
+    [
+      "Error",
+      "guest@"
+    ],
+    [
+      "Disabled",
+      "Email address"
+    ]
+  ]
+]
+const checks = [
+  [
+    [
+      "≥ 1500 px",
+      "Wide desktop",
+      "Check the outer margins and the distance between the headline and the paired app screens."
+    ],
+    [
+      "969–1100 px",
+      "Compact desktop",
+      "Keep the navigation in one row. Check the logo, full link labels and download button for collisions."
+    ],
+    [
+      "≤ 968 px",
+      "Menu & layout",
+      "Switch to the compact navigation with a 44 px menu target. Allow 80 px above anchor destinations."
+    ],
+    [
+      "≤ 576 px",
+      "Phone",
+      "Stack the hero actions. Keep their reading order and let labels wrap before shrinking text."
+    ],
+    [
+      "≤ 380 px",
+      "Small phone",
+      "Check at 320 and 375 px. Verify that long words, form errors and device images stay inside the viewport."
+    ],
+    [
+      "Landscape",
+      "Short screens",
+      "Test at 480 px height and below. All menu links and the close control must remain reachable."
+    ]
+  ],
+  [
+    [
+      "Contrast",
+      "Normal text",
+      "Use Action on White for small labels. Brand on Cream falls below 4.5 to 1. Check gradients at their lightest point."
+    ],
+    [
+      "Keyboard",
+      "Navigation order",
+      "Tab through the logo, menu, page actions, then footer. Escape closes an open menu and returns focus to its trigger."
+    ],
+    [
+      "Focus",
+      "Visible indicator",
+      "Use a 3 px green outline with a light gap on cream. On dark surfaces use a white outline. Check sticky headers."
+    ],
+    [
+      "Forms",
+      "Error recovery",
+      "Keep visible labels. Associate errors with their fields, focus the first invalid input and announce submission status."
+    ],
+    [
+      "Screen reader",
+      "Page structure",
+      "Use one h1 and ordered headings. Describe meaningful app images and hide decorative icons. Test with VoiceOver."
+    ],
+    [
+      "Motion & reflow",
+      "Reduced motion",
+      "Show content immediately with reduced motion. Test zoom to 400% and confirm reading order at 320 CSS px."
+    ]
+  ]
+]
+const descriptions = [
+  "The website palette and type scale.",
+  "Reusable variants for handoff. Focus, loading and validation examples are proposed behaviour.",
+  "Reference widths are 1440 and 390 px. Check the intermediate layouts in the browser.",
+  "Review targets for implementation and QA. These checks still need to be run on the live site."
+]
+
+function BoardContent({ index }: { index: number }) {
+  if (index === 0) return <>
+    <div className={styles.swatches}>
+      {palette.map(([title, hex]) => <div key={title}>
+        <div style={{backgroundColor: hex}} />
+        <strong>{title}</strong><small>{hex}</small>
+      </div>)}
+    </div>
+    {specimens.map(([phrase, size]) => <div className={styles.sample} key={size}>
+      <span>{phrase}</span><small>{size}</small>
+    </div>)}
+  </>
+  if (index === 1) return <div className={styles.families}>
+    {["Primary button", "Email field"].map((title, i) => (
+      <div key={title}>
+        <h4>{title}</h4>
+        <dl>{variants[i].map(([state, value]) => (
+          <div key={state} data-state={state}>
+            <dt>{state}</dt>
+            <dd><span>{value}</span>{state === "Error" && <small>Enter a complete email address.</small>}</dd>
+          </div>
+        ))}</dl>
+      </div>
+    ))}
+  </div>
+  return <dl className={styles.rules}>
+    {checks[index-2].map(([topic, title, detail]) => <div key={topic}>
+      <dt>{topic}</dt><dd><strong>{title}</strong><span>{detail}</span></dd>
+    </div>)}
+  </dl>
+}
+
+function Guide({ index }: { index: number }) {
+  const [name, node] = boards[index]
+  const dialog = useRef<HTMLDialogElement>(null)
+  const src = "/images/yendidii-website/guide-" + node.slice(2) + ".png"
+  return (
+    <div className="min-w-0">
+      <section id={"guide-"+index} aria-labelledby={"heading-"+index} className={styles.board+" "+jakarta.className}>
+        <div className={styles.meta}><span>YENDIDII　/　WEBSITE</span><span>0{index+1}　/　04</span></div>
+        <h3 id={"heading-"+index}>{name}</h3>
+        <p>{descriptions[index]}</p>
+        <BoardContent index={index} />
+      </section>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 pt-2">
+        <button type="button" className={link} onClick={() => dialog.current?.showModal()} aria-label={"Enlarge " + name}>
+          <ZoomIn size={18} aria-hidden /> Enlarge board
+        </button>
+        <a href={"https://www.figma.com/design/"+design+"?node-id="+node} className={link} target="_blank" rel="noreferrer">{name} in Figma <ArrowUpRight size={16} aria-hidden /></a>
+      </div>
+      <dialog ref={dialog} aria-label={name} className="m-auto w-[94vw] max-w-[1440px] rounded-2xl backdrop:bg-black/70">
+        <div className="flex items-center justify-between px-5 py-2 font-semibold">
+          {name}<button type="button" aria-label="Close design" className="p-3" onClick={() => dialog.current?.close()}><X size={20} /></button>
+        </div>
+        <div className="max-h-[76vh] overflow-auto" tabIndex={0} role="region" aria-label={"Scroll " + name}>
+          <Image src={src} width={1440} height={1020} unoptimized className="min-w-[1050px]" alt={name} />
+        </div>
+      </dialog>
+    </div>
+  )
+}
+
+const iconGroups = [
+  ["Booking", "1-66", "Find a table", "Reserve a seat", "Dine together"],
+  ["Guests", "1-108", "Dine in", "Hospitality", "Community"],
+  ["Hosts", "1-164", "Dashboard", "Schedule", "Switch roles"],
+  ["Map", "1-219", "Location", "Dish photo", "Distance"],
+]
+
+const examples = [
+  ["Find a table", "Browse gatherings near you on the home screen or the map, with real photos, dates and prices."],
+  ["Reserve your seat", "Choose your seats, tell the host about any allergies, and pay securely with mobile money or card."],
+  ["Dine at your host’s table", "Arrive at the time shown and enjoy a home-cooked meal with your host and fellow guests."],
+  ["Dine in at the host’s home", "Every gathering shows its date, time and how many seats are left."],
+  ["Traditional hospitality", "Discover Ghanaian dishes like jollof, fufu with light soup, and banku with tilapia."],
+  ["Community", "Meet the people preparing your food and support a local home cook."],
+  ["Kitchen dashboard", "Monitor your active sessions, orders and total revenue."],
+  ["Flexible scheduling", "Start cooking sessions when you’re ready and switch your status to open or closed."],
+  ["Switch roles", "Use one account to move between guest and host modes."],
+  ["Gatherings near you", "See upcoming gatherings in your area, with the date, time and seats left."],
+  ["See the dish before you tap", "Every map pin shows the real food photo and its price."],
+  ["How far is it?", "Distances show right on each gathering, so you know how long the trip is."],
+]
+
+const categories = ["All", "Rice Dishes", "Soups & Stews", "Grills & Kebabs", "Seafood", "Pastries", "Vegan"]
+
+function WebsiteElements() {
+  const [selected, select] = useState(9)
+  const card = useRef<HTMLDivElement>(null)
+  function preview(id: number) {
+    select(id)
+    if (window.matchMedia("(max-width: 960px)").matches) {
+      requestAnimationFrame(() => card.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }))
+    }
+  }
+  const [category, setCategory] = useState(0)
+  const [group, node] = iconGroups[Math.floor(selected / 3)]
+  const [title, detail] = examples[selected]
+  return (
+    <div className={jakarta.className}>
+      <div className={styles.library}>
+        <div>
+          <h3>Website icons</h3>
+          <p>Choose an icon to see it in a card.</p>
+          {iconGroups.map(([name, , ...items], row) => (
+            <div key={name} className={styles.iconRow} role="group" aria-label={name}>
+              <strong>{name}</strong>
+              {items.map((item, col) => {
+                const id = 3 * row + col
+                return (
+                  <button key={item} type="button" onClick={() => preview(id)} aria-pressed={selected === id}>
+                    {siteIcons[id]}{item}
+                  </button>
+                )
+              })}
+            </div>
+          ))}
+        </div>
+        <div className={styles.cardStage}>
+          <div ref={card} className={styles.card} data-host={group === "Hosts"} aria-live="polite" aria-atomic="true">
+            <div className={styles.cardHead}>
+              <span>{siteIcons[selected]}</span>
+              <small>{group}　/　0{selected % 3 + 1}</small>
+            </div>
+            <h4>{title}</h4>
+            <p>{detail}</p>
+            {selected === 9 && <div className={styles.badges}>{["₵45","₵60","₵70","₵200"].map(price => <span key={price}>{price}</span>)}</div>}
+            {selected === 11 && <div className={styles.badges}><em>850 m</em><em>2.4 km</em></div>}
+          </div>
+          <a className={link} href={"https://www.figma.com/design/"+design+"?node-id="+node} target="_blank" rel="noreferrer">
+            View {group.toLowerCase()} section in Figma <ArrowUpRight size={16} aria-hidden />
+          </a>
+        </div>
+      </div>
+      <div className={styles.filters}>
+        <h3>Filter by what you crave</h3>
+        <p>I kept the food icons from the app and paired each one with a name. Try selecting a category to see how it stands out against the dark background.</p>
+        <div role="group" aria-label="Food category preview">
+          {categories.map((name,i) => (
+            <button type="button" key={name} aria-pressed={category===i} onClick={()=>setCategory(i)}>
+              {siteIcons[12+i]}{name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Prototype() {
+  const [active, setActive] = useState(0)
+  const flows = [
+    ["Desktop", "2-165", "Select Explore Features to jump to the guest section. Scroll to the map to see how someone can find a gathering nearby."],
+    ["Mobile", "2-587", "Open the menu and choose Become a Host. From there, launch the Host Academy to see how a cook starts training."],
+  ]
+  const [title, node, task] = flows[active]
+  return (
+    <div>
+      <div className="grid items-center gap-7 md:grid-cols-[4fr_6fr]">
+        <div>
+          {flows.map(([name], i) => (
+            <button key={name} type="button" aria-pressed={i === active} onClick={() => setActive(i)}
+              className={"flex w-full items-center gap-4 rounded-xl p-4 text-left font-medium " + (i === active ? "bg-[#3d251e] text-white" : "hover:bg-orange-50")}>
+              <span className="font-mono text-sm">0{i+1}</span>{name}
+            </button>
+          ))}
+          <p className="mt-6 leading-relaxed text-slate-700" aria-live="polite">{task}</p>
+          <p className="mt-3 text-sm text-slate-600">Figma may ask you to sign in. You can also <a href="#designs" className="underline">browse all 16 layouts here</a>.</p>
+        </div>
+        <div className="rounded-3xl bg-[#f8e4dd] p-4 md:p-7">
+          {active === 0 ? <Image src={shot("home")} alt="Desktop prototype starting screen" width={1440} height={900} className="rounded-xl shadow-lg" /> :
+            <div className="grid grid-cols-3 gap-3">
+              {["index","become-cook","cook-training"].map((file,i) => <div key={file} className="aspect-[390/844] overflow-hidden rounded-xl shadow-md">
+                <Image src={shot("layouts/"+file+"390")} alt={screens[i][1]} width={390} height={[8156,11188,3277][i]} unoptimized />
+              </div>)}
+            </div>}
+        </div>
+      </div>
+      <Live key={node} node={node} title={title} prototype />
+    </div>
   )
 }
 
 export function YenDidiiWebsiteCaseStudy() {
-  const reveal = useReveal()
+  const [sketch, setSketch] = useState(0)
+  const [expanded, setExpanded] = useState(false)
+  const Sketch = [HomeSketch, HostSketch, MobileSketch][sketch]
   return (
-    <article className="relative overflow-hidden bg-white pb-24 pt-60 md:pt-72">
-      <div className="mx-auto w-full max-w-[1248px] px-6 md:px-12">
-        <motion.header {...reveal} className="mb-16 mt-10">
-          <p className={`${eyebrow} mb-4`}>Web Design · Food Tech</p>
-          <h1 className="text-4xl font-light leading-tight text-gray-700 md:text-5xl lg:text-6xl">YenDidii Website</h1>
-          <p className="mt-5 max-w-3xl text-xl font-light leading-relaxed text-gray-600 md:text-2xl">
-            How I shaped a website that invites people to a stranger&apos;s table, and gives home cooks a clear way to host them.
+    <article className="mx-auto max-w-[1248px] px-6 pb-24 pt-48 text-slate-900 md:px-12 md:pt-56">
+      <header className="mb-10 grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p className={label}>Website · Shared dining in Ghana</p>
+          <h1 className="mt-4 text-6xl font-semibold tracking-tighter md:text-8xl">YenDidii<br />Website</h1>
+          <p className="my-6 max-w-xl text-xl leading-relaxed text-slate-700">
+            After I helped design the <Link className="underline underline-offset-4" href="/work/yendidi">YenDidii iOS app</Link>, the team asked me to build the public website for their App Store submission. I started in Figma with a question. What would I want to know before sitting down at a stranger’s table?
           </p>
-        </motion.header>
-
-        <ProjectFacts facts={facts} />
-
-        <div className="mb-20">
-          <Browser priority src="home" width={1440} height={900} alt="YenDidii home page with the headline Pull up a chair at a Ghanaian table and two app screens" />
-          <div className="mt-8 flex justify-center">
-            <a
-              href="https://yendidii.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#9C3F12] px-6 py-3 font-medium text-white transition-colors hover:bg-[#3D251E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C25327] focus-visible:ring-offset-2"
-            >
-              View live site <ArrowUpRight size={18} aria-hidden />
-            </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a className={action} href="#prototype"><Play size={16} aria-hidden />Try the prototype</a>
+            <a className={link} href="#designs">Explore the website ↓</a>
+            <a className={link} href="https://yendidii.com/" target="_blank" rel="noreferrer">Live site <ArrowUpRight size={16}/></a>
           </div>
         </div>
-
-
-        <motion.section {...reveal} className="mb-24 space-y-6">
-          <h2 className="border-b border-gray-200 pb-4 font-outfit text-[36px] leading-tight md:text-[40px] font-medium tracking-tight text-gray-900">Summary</h2>
-          <p className={`${body} max-w-4xl`}>
-            YenDidii connects guests with home hosts in Ghana for home-cooked dinners. The app is where people book. The website has a different job: it has to explain an unfamiliar idea, earn trust, and move two very different audiences to the right next step.
-          </p>
-          <p className={`${body} max-w-4xl`}>
-            I worked through the positioning and structure, then designed directly in the browser so each decision could be checked at real screen sizes. I designed this site ahead of the iOS release. I haven&apos;t run user testing on it yet, so this case study covers my design reasoning rather than measured results.
-          </p>
-          <div className="grid grid-cols-2 gap-8 pt-6 md:grid-cols-4">
-            {scope.map((s) => (
-              <div key={s.label}>
-                <p className="font-outfit text-4xl font-medium text-[#9C3F12]">{s.value}</p>
-                <p className="mt-1 text-sm text-gray-600">{s.label}</p>
-              </div>
-            ))}
+        <div className="rounded-3xl bg-gradient-to-br from-[#fcebe4] to-[#e1ae99] p-[6%]">
+          <div className={styles.cover}>
+            <div><small aria-hidden="true">yendidii.com</small>
+              <Image src={shot("home")} width={1440} height={900} priority alt="YenDidii homepage on desktop" sizes="(max-width: 1023px) 90vw, 530px" />
+            </div>
+            <Image src={shot("mobile-home")} width={390} height={844} priority alt="Mobile homepage with stacked actions" sizes="150px" />
           </div>
-        </motion.section>
-
-        <div className="space-y-24">
-          <Chapter number="01" title="The quest" intro="YenDidii asks for something unusual: walk into a stranger's home, sit at their table and trust the food. A delivery app only has to sell a meal. This website has to make a whole new social habit feel safe, normal and worth trying.">
-            <div className="rounded-2xl bg-[#3D251E] p-8 md:p-12">
-              <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.2em] text-[#F8E4DD]">The question I designed around</p>
-              <p className="max-w-3xl font-outfit text-3xl font-medium leading-snug text-white md:text-4xl">How might we make dinner at a stranger&apos;s home feel like an invitation, not a risk?</p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              {audiences.map((a) => (
-                <div key={a.title} className="rounded-2xl border border-gray-200 bg-[#FBF5F2] p-7">
-                  <h3 className="mb-4 font-outfit text-2xl font-medium text-gray-900">{a.title}</h3>
-                  <p className="mb-1 text-sm font-semibold text-gray-900">They are asking</p>
-                  <p className="mb-5 text-gray-700">{a.question}</p>
-                  <p className="mb-1 text-sm font-semibold text-gray-900">So the site gives them</p>
-                  <p className="text-gray-700">{a.answer}</p>
-                </div>
-              ))}
-            </div>
-            <div>
-              <h3 className="mb-5 border-b border-gray-200 pb-3 font-outfit text-2xl font-medium tracking-tight text-gray-900">What the website had to do</h3>
-              <ol className="grid gap-6 md:grid-cols-2">
-                {goals.map((g, i) => (
-                  <li key={g} className="flex gap-4 text-[17px] leading-relaxed text-gray-700">
-                    <span className="font-outfit text-xl font-semibold text-[#9C3F12]">{i + 1}</span>
-                    {g}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Chapter>
-
-          <Chapter number="02" title="Discovery" intro="I started with how the product really works, because a landing page can only promise what the service delivers. I went through the booking model, payment setup, privacy rules, host standards and the first version of the site, then turned each finding into a design requirement.">
-            <div className="space-y-4">
-              {discovery.map((d) => (
-                <div key={d.area} className="grid gap-4 rounded-2xl border border-gray-200 p-6 md:grid-cols-[150px_1fr_1fr]">
-                  <h3 className="font-outfit text-lg font-medium text-[#9C3F12]">{d.area}</h3>
-                  <div><p className="mb-1 text-sm font-semibold text-gray-900">What I found</p><p className="leading-relaxed text-gray-700">{d.found}</p></div>
-                  <div><p className="mb-1 text-sm font-semibold text-gray-900">What it changed</p><p className="leading-relaxed text-gray-700">{d.change}</p></div>
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-[#EBD6CC] bg-[#FFF1EC] p-7">
-              <h3 className="mb-3 font-outfit text-xl font-medium text-gray-900">Assumptions I still need to test</h3>
-              <p className="mb-4 text-gray-700">I haven&apos;t interviewed guests or hosts for this website yet, so I treated these as working assumptions rather than findings.</p>
-              <ul className="list-disc space-y-2 pl-5 text-gray-700">
-                {assumptions.map((a) => <li key={a}>{a}</li>)}
-              </ul>
-            </div>
-          </Chapter>
-
-          <Chapter number="03" title="Positioning" intro="Discovery exposed the biggest problem. The first version described a food marketplace, but the product had become a seat at someone's table. I mapped where YenDidii sat against the ways people already eat, and the open space was clear.">
-            <figure>
-              <PositioningSketch />
-              <figcaption className="mt-3 text-sm leading-relaxed text-gray-500">My positioning sketch, based on my own read of the market rather than measured data.</figcaption>
-            </figure>
-            <blockquote className="border-l-2 border-[#C25327] pl-6 font-outfit text-2xl font-medium leading-snug text-gray-900">
-              For people who want more than a takeaway, YenDidii is a seat at a Ghanaian host&apos;s table, with home cooking and good company included.
-            </blockquote>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <Browser src="v1-home" width={2000} height={1178} alt="Version 1 of the YenDidii home page with the headline Taste the neighborhood, a marketplace badge and an app screen showing a cart and orders" caption="Version 1: a food marketplace, with a cart, orders and dishes marked Cooking Now." />
-              <Browser src="home" width={1440} height={900} alt="Redesigned YenDidii home page with the headline Pull up a chair at a Ghanaian table" caption="After: a seat at a table, with the dine-in model stated upfront." />
-            </div>
-            <div className="overflow-x-auto rounded-2xl border border-gray-200">
-              <table className="w-full min-w-[480px] text-left">
-                <thead className="bg-[#FBF5F2] text-sm text-gray-900">
-                  <tr>
-                    <th scope="col" className="px-6 py-4 font-semibold">Before</th>
-                    <th scope="col" className="px-6 py-4 font-semibold">After</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {wording.map((w) => (
-                    <tr key={w.before} className="border-t border-gray-200">
-                      <td className="px-6 py-4 text-gray-600">{w.before}</td>
-                      <td className="px-6 py-4 font-medium text-gray-900">{w.after}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Chapter>
-
-          <Chapter number="04" title="Planning the site" intro="With the position set, I planned what each page was for and how each audience would move through it. Guests can understand the idea from the home page alone. Hosts get a deeper path because they are making a bigger commitment.">
-            <ol className="divide-y divide-gray-200 border-y border-gray-200">
-              {sitemap.map((s, i) => (
-                <li key={s.page} className="grid gap-1 py-5 md:grid-cols-[48px_240px_1fr] md:items-center">
-                  <span className="text-sm font-semibold text-[#9C3F12]">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-outfit text-lg font-semibold text-gray-900">{s.page}</span>
-                  <span className="text-gray-600">{s.job}</span>
-                </li>
-              ))}
-            </ol>
-            <FlowSketch />
-            <div>
-              <h3 className="mb-5 border-b border-gray-200 pb-3 font-outfit text-2xl font-medium tracking-tight text-gray-900">The order of the home page</h3>
-              <ol className="space-y-4">
-                {order.map((o, i) => (
-                  <li key={o.part} className="grid gap-1 md:grid-cols-[48px_200px_1fr]">
-                    <span className="font-semibold text-[#9C3F12]">{i + 1}</span>
-                    <span className="font-semibold text-gray-900">{o.part}</span>
-                    <span className="text-gray-600">{o.why}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Chapter>
-
-          <Chapter number="05" title="Sketching the layouts" intro="These sketches show the thinking behind each layout: what goes where, what each block has to do and how the page collapses on a phone. I redrew them from the finished pages for this case study, so they explain the structure rather than claim to be original working drawings.">
-            <div className="grid gap-6 lg:grid-cols-2">
-              <HomeSketch />
-              <HostSketch />
-            </div>
-            <MobileSketch />
-          </Chapter>
-
-          <Chapter number="06" title="Designing the key moments" intro="These are the sections where a visitor is most likely to hesitate, and what I did about it.">
-            <Decision
-              title="Three steps make the idea feel simple"
-              why="An unfamiliar service feels risky until people can picture it. Find, reserve and dine is enough to do that."
-              visual={<Browser src="how-it-works" width={1440} height={599} alt="How it works section with three steps: find a table, reserve your seat, dine at your host's table" />}
-            >
-              I placed how it works straight after the hero, before any feature detail, so the model is clear within one scroll.
-            </Decision>
-            <Decision
-              title="One page, two clear audiences"
-              why="The shift to a dark section tells a host they have arrived at the part written for them, without sending them to another page first."
-              visual={
-                <div className="grid gap-6 lg:grid-cols-2">
-                  <Browser src="guests" width={1440} height={1127} alt="For Guests section describing the home dining experience" />
-                  <Browser src="hosts" width={1440} height={1058} alt="Dark For Hosts section describing Kitchen Mode" />
-                </div>
-              }
-            >
-              Guests get a warm, light section about hospitality. Hosts get a dark section about running their kitchen and earning from it.
-            </Decision>
-            <Decision
-              title="The map section answers practical questions"
-              why="People deciding where to eat compare food, price and distance. A bento layout lets them scan those answers in any order."
-              visual={<Browser src="map" width={1440} height={1233} alt="Bento layout showing the map, gatherings, dish photos, distance and food filters" />}
-            >
-              Instead of listing map features, I broke the section into the questions a guest actually has: what is nearby, what does it look like, how far is it and does it suit me.
-            </Decision>
-            <Decision
-              title="A calculator makes hosting concrete"
-              why="“Earn from your kitchen” is vague. Moving a slider lets a host test the idea against their own prices and time."
-              visual={<Browser src="host-calculator" width={1440} height={1062} alt="Earnings calculator with sliders for price per plate and plates sold per week" />}
-            >
-              Hosts set a price per plate and plates per week, and see an estimated monthly revenue based on four active weeks.
-            </Decision>
-            <Decision
-              title="Requirements come before sign-up"
-              why="Food safety is the foundation of trust for both sides. Showing the standard early filters for serious hosts and reassures guests."
-              visual={
-                <div className="grid gap-6 lg:grid-cols-2">
-                  <Browser src="host-requirements" width={1440} height={1350} alt="Host kitchen requirements grouped into four categories" />
-                  <Browser src="academy" width={1440} height={1090} alt="YenDidii Academy training portal with progress and five modules" />
-                </div>
-              }
-            >
-              I grouped the requirements into four categories, then connected them to a training portal with progress tracking, five modules and a final quiz.
-            </Decision>
-          </Chapter>
-
-          <Chapter number="07" title="A visual language from the table" intro="I chose these colours because they represent Africa. YenDidii is about Ghanaian food, homes and hospitality, so the brand needed to feel rooted there rather than like a generic food app. I carried the same palette across the app and the website so they read as one brand.">
-            <div className="grid gap-4 md:grid-cols-3">
-              {africanColours.map((c) => (
-                <div key={c.hex} className="overflow-hidden rounded-2xl border border-gray-200">
-                  <div className="flex h-40 items-end p-5" style={{ backgroundColor: c.hex, color: c.text }}>
-                    <div>
-                      <p className="font-outfit text-2xl font-bold">{c.name}</p>
-                      <p className="text-sm">{c.hex}</p>
-                    </div>
-                  </div>
-                  <p className="p-5 leading-relaxed text-gray-700">{c.why}</p>
-                </div>
-              ))}
-            </div>
-            <p className="max-w-4xl border-l-2 border-[#C25327] pl-4 text-[17px] leading-relaxed text-gray-700">
-              <span className="font-semibold text-gray-900">Why: </span>
-              Terracotta leads because it is the colour of earth, clay and cooking. Gold and green stay as accents, so the page feels African and warm without looking like a flag.
-            </p>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              {supportColours.map((c) => (
-                <div key={c.hex} className="overflow-hidden rounded-xl border border-gray-200">
-                  <div className="h-16" style={{ backgroundColor: c.hex }} />
-                  <div className="p-3">
-                    <p className="text-sm font-semibold text-gray-900">{c.name}</p>
-                    <p className="text-sm text-gray-600">{c.hex}</p>
-                    <p className="mt-1 text-sm text-gray-600">{c.why}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-[#FBF5F2] p-8">
-              <p className="mb-2 text-sm font-medium text-gray-600">Plus Jakarta Sans</p>
-              <p className="text-4xl font-bold tracking-tight text-[#3D251E] md:text-5xl">Pull up a chair.</p>
-              <p className="mt-4 max-w-2xl text-gray-700">One friendly typeface across headings and body keeps the site warm and easy to read.</p>
-            </div>
-          </Chapter>
-
-          <Chapter number="08" title="Designed for the phone in your hand" intro="Most people will likely meet YenDidii on a phone, so I treated mobile as a layout of its own. Steps stack, the bento becomes a single reading order, and controls stay large enough to use with a thumb.">
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-              <Mobile src="mobile-home" height={844} label="Home" alt="YenDidii home page on a phone" />
-              <Mobile src="mobile-steps" height={1020} label="How it works" alt="Stacked how it works steps on a phone" />
-              <Mobile src="mobile-map" height={1824} label="Map section" alt="Map section as a single column on a phone" />
-              <Mobile src="mobile-calculator" height={1136} label="Calculator" alt="Earnings calculator on a phone" />
-            </div>
-          </Chapter>
-
-          <motion.section {...reveal} className="grid gap-12 border-t border-gray-100 pt-16 md:grid-cols-2">
-            <div>
-              <h2 className="mb-5 border-b border-gray-200 pb-3 font-outfit text-[36px] leading-tight md:text-[40px] font-medium text-gray-900">What I learned</h2>
-              <p className={body}>A website can look finished and still describe the wrong product. Rewriting the language changed this design more than any visual update, and it made every later decision easier.</p>
-            </div>
-            <div>
-              <h2 className="mb-5 border-b border-gray-200 pb-3 font-outfit text-[36px] leading-tight md:text-[40px] font-medium text-gray-900">What comes next</h2>
-              <ul className="list-disc space-y-3 pl-5 text-[18px] font-light text-gray-600">
-                {next.map((n) => <li key={n}>{n}</li>)}
-              </ul>
-            </div>
-            <div>
-              <h2 className="mb-5 border-b border-gray-200 pb-3 font-outfit text-2xl font-medium text-gray-900">Skills</h2>
-              <div className="flex flex-wrap gap-2">
-                {skills.map((s) => <span key={s} className="rounded-full border border-gray-200 px-3 py-1.5 text-sm text-gray-700">{s}</span>)}
-              </div>
-            </div>
-            <div>
-              <h2 className="mb-5 border-b border-gray-200 pb-3 font-outfit text-2xl font-medium text-gray-900">Tools</h2>
-              <div className="flex flex-wrap gap-2">
-                {tools.map((t) => <span key={t} className="rounded-full border border-gray-200 px-3 py-1.5 text-sm text-gray-700">{t}</span>)}
-              </div>
-            </div>
-          </motion.section>
         </div>
-
-        <motion.div {...reveal} className="mt-24 pt-16 text-center">
-          <p className="mb-10 text-sm font-bold uppercase tracking-[0.3em] text-gray-500">Next Project</p>
-          <Link href="/work/snapciet" className="group inline-flex min-h-11 flex-wrap items-center justify-center gap-5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-4">
-            <span className="text-5xl font-bold tracking-tighter text-gray-700 transition-colors group-hover:text-[#9C3F12] md:text-7xl">Snapciet</span>
-            <ArrowRight className="h-8 w-8 text-gray-500 transition-transform group-hover:translate-x-1 group-hover:text-[#9C3F12]" aria-hidden />
-          </Link>
-        </motion.div>
+      </header>
+      <ProjectFacts facts={[
+        { label:"My role", value:"Web designer & developer" },
+        { label:"Timeline", value:"May – November 2026" },
+        { label:"Design", value:"Figma · Desktop & mobile" },
+        { label:"Development", value:"HTML, CSS & JavaScript" },
+      ]} />
+      <nav aria-label="Case study sections" className="mb-10 flex flex-wrap gap-x-6">
+        {sections.map(([id,name]) => <a key={id} href={"#"+id} className={link}>{name} ↓</a>)}
+      </nav>
+      <Chapter index={0} title="Icons, cards and food filters" intro="I carried the app’s visual language onto the website. A compass helps guests find a table, a calendar marks the host’s schedule, and a map pin sits beside the prices people compare.">
+        <WebsiteElements />
+      </Chapter>
+      <Chapter index={1} title="Walk through the guest and host paths" intro="I linked the screens in Figma so I could follow the journey from the homepage to a specific task. Choose a starting point, then press Play prototype.">
+        <Prototype />
+      </Chapter>
+      <Chapter index={2} title="Carrying the app’s identity onto the web" intro="I kept the app’s terracotta and cream so the website would feel familiar when someone opened the app. For smaller button labels, I paired white type with a deeper clay.">
+        <Guide index={0} />
+      </Chapter>
+      <Chapter index={3} title="What happens when someone asks for help?" intro="I used the support form to work through the small moments that a finished screen can hide. Someone typing an address needs different feedback from someone waiting for a reply.">
+        <Guide index={1} />
+      </Chapter>
+      <Chapter index={4} title="Planning the page before adding detail" intro="I used the homepage to explain a shared meal, then gave potential hosts their own page for earnings, requirements and training. On mobile, I had to choose which action came first.">
+        <div className="grid items-start gap-6 md:grid-cols-[2fr_3fr] md:gap-12">
+          <div>
+            <div className="flex flex-wrap gap-2 md:grid">
+              {["Home","Become a host","Mobile"].map((name,i)=>
+                <button key={name} type="button" aria-pressed={i===sketch}
+                  className={"rounded-xl px-4 py-3 text-left text-sm font-semibold "+(i===sketch?"bg-[#3d251e] text-white":"bg-stone-50 hover:bg-orange-50")}
+                  onClick={()=>{setSketch(i); setExpanded(false)}}>{name}</button>)}
+            </div>
+            <p className="mt-5 leading-relaxed text-slate-600" aria-live="polite">{[
+              "I placed the three booking steps before the guest and host sections so visitors could picture a meal before choosing a path.",
+              "I put the earnings calculator above the requirements so cooks could estimate a dinner’s return before starting training.",
+              "I stacked the phone layouts in reading order and kept the main action above the app previews."
+            ][sketch]}</p>
+          </div>
+          <div className={"mx-auto w-full min-w-0 "+(sketch===2?"max-w-[610px]":"max-w-[410px]")}>
+            <div key={String(expanded)} className={expanded ? styles.expandedSketch : styles.compactSketch}><Sketch /></div>
+            <button type="button" className={link} aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>
+              <ZoomIn size={16} aria-hidden />{expanded ? "Fit sketch" : "Enlarge sketch"}
+            </button>
+          </div>
+        </div>
+      </Chapter>
+      <DesignViewer />
+      <Chapter index={6} title="From Figma to the browser" intro="I built the site in HTML, CSS and JavaScript. The desktop and mobile frames gave me two reference points. I also needed to decide how the layout should behave between them.">
+        <div className="grid gap-10">
+          <Guide index={2} />
+          <Guide index={3} />
+        </div>
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div><h3 className="text-xl font-semibold">What stayed with me</h3><p className={copy+" mt-3"}>“Order” suggests dinner will come to you. “Reserve a seat” tells you someone is expecting you at their table. That distinction shaped both the app and the website.</p><Link className={link} href="/work/yendidi">Read the app case study <ArrowRight size={16}/></Link></div>
+          <div className="rounded-2xl bg-stone-50 p-5"><h3 className={label}>Figma file index</h3>
+            {[...boards,["Desktop screens","1-2"],["Mobile screens","1-424"]].map(([name,id],i)=><a key={id} className="flex items-center justify-between border-b py-3 text-sm font-medium hover:underline" target="_blank" rel="noreferrer" href={"https://www.figma.com/design/"+design+"?node-id="+id}>0{i+1}　{name}<ArrowUpRight size={16}/></a>)}
+          </div>
+        </div>
+      </Chapter>
+      <div className="flex items-center justify-between gap-6 border-t pt-8">
+        <Link className={link} href="/work/snapciet">Next project · Snapciet <ArrowRight size={18}/></Link>
+        <a className={link} href="#prototype">Back to prototype ↑</a>
       </div>
     </article>
   )
