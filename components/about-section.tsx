@@ -113,16 +113,10 @@ export function AboutSection() {
 
         <section className={styles.example}>
           <div className={styles.exampleCopy}>
-            <p className={styles.label}>Inside YenDidii</p>
-            <RevealHeading>Picture yourself at a stranger’s door.</RevealHeading>
+            <h2 className={styles.label}>Inside YenDidii</h2>
             <p>
-              You’ve booked dinner at someone’s home in Ghana. The host opens
-              the door. You pull out your phone. Where’s your pass?
-            </p>
-            <p>
-              I put “View pass” right on the booking card. Guests can skip the
-              itinerary, and the host can scan the pass to see how many people
-              to welcome in.
+              You’re at the host’s door. Where’s your pass? I put “View pass”
+              right on the booking card.
             </p>
             <Link href="/work/yendidi">
               See how I built YenDidii <ArrowRight size={17} />

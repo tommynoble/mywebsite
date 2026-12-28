@@ -7,19 +7,15 @@ export function CaseStudiesSection() {
     <section id="work" className="min-h-screen pt-36 pb-24 md:pt-44 px-6 md:px-12 bg-gray-50/50">
       <div className="max-w-6xl mx-auto w-full">
         
-        {/* Header (Aligned with Home/Journey style) */}
-        <div className="mb-6 animate-fade-in">
-          <h1 className="text-xl md:text-xl lg:text-2xl text-gray-700 mb-2">
-            Selected <span className="font-semibold">Work</span>
+        <header className="mx-auto max-w-[65rem] mb-10 md:mb-14 animate-fade-in">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-teal-800">
+            Selected work
+          </p>
+          <h1 className="font-outfit text-[clamp(1.625rem,8vw,2.25rem)] sm:text-[clamp(2.25rem,5.2vw,4rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-slate-900">
+            Mobile products, <span className="block sm:inline">audio tools</span>{" "}
+            <span className="sm:block">and <span className="text-teal-800">technical workflows.</span></span>
           </h1>
-        </div>
-
-        {/* Impact Statement */}
-        <div className="mb-12 md:mb-16 animate-fade-in" style={{ animationDelay: '0.2s' }}>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-gray-700 max-w-4xl">
-            Mobile products, audio tools and <span className="text-teal-800">technical workflows.</span>
-          </h2>
-        </div>
+        </header>
 
         <ProjectGallery all />
         {/* Footer CTA */}

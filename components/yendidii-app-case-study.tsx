@@ -17,6 +17,8 @@ const pages = [
   ["Hi-fi screens", "2-6"],
   ["Reference", "36-296"],
 ];
+import { block, copy, ShowcaseHeading, ShowcaseNav } from "./app-showcase";
+
 const sections = [
   ["story", "Design decisions"],
   ["prototype", "Prototyping"],
@@ -181,29 +183,9 @@ const action =
 const link =
   "inline-flex items-center gap-1 py-3 text-sm font-semibold text-teal-800 hover:underline";
 const label = "text-xs uppercase font-bold tracking-[.15em] text-[#963b17]";
-const copy = "max-w-[730px] text-lg leading-relaxed text-slate-600";
 const panel = "rounded-3xl bg-[#f8e4dd] overflow-hidden";
-const block = "scroll-mt-40 border-t border-slate-200 py-14 md:py-20";
-function Heading({
-  index,
-  title,
-  children,
-}: {
-  index: number;
-  title: string;
-  children: string;
-}) {
-  return (
-    <div className="mb-8">
-      <p className={label}>
-        {String(index + 1).padStart(2, "0")} / {sections[index][1]}
-      </p>
-      <h2 className="mb-4 mt-3 text-3xl font-semibold tracking-tight md:text-[42px] md:leading-tight">
-        {title}
-      </h2>
-      <p className={copy}>{children}</p>
-    </div>
-  );
+function Heading(props: { index: number; title: string; children: string }) {
+  return <ShowcaseHeading sections={sections} label={label} {...props} />;
 }
 function Live({
   page,
@@ -506,16 +488,7 @@ export function YenDidiiAppCaseStudy() {
           { label: "Development", value: "React Native, Expo & Supabase" },
         ]}
       />
-      <nav
-        aria-label="Case study sections"
-        className="mb-10 flex flex-wrap gap-x-6"
-      >
-        {sections.map(([id, name]) => (
-          <a key={id} href={"#" + id} className={link}>
-            {name} ↓
-          </a>
-        ))}
-      </nav>
+      <ShowcaseNav sections={sections} />
       <section className={block} id="story">
         <Heading index={0} title="From ordering food to joining a table">
           My first build had a cart, portions and a Cooking Now feed. It was

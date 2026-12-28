@@ -41,7 +41,7 @@ export function ScoutCamHero() {
       transition={{ duration: 0.8, delay: 0.2 }}
       role="group"
       aria-label="Animated walkthrough of the Scout Cam app"
-      className="relative mb-24 flex justify-center overflow-hidden rounded-3xl bg-[#0B0F0D] px-6 py-10 shadow-[0_32px_64px_-15px_rgba(0,0,0,0.25)] md:py-14"
+      className="relative flex justify-center overflow-hidden rounded-3xl bg-[#0B0F0D] px-6 py-7"
     >
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(198,241,53,0.14),transparent_55%)]" />
       <svg aria-hidden viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full opacity-[0.18]">
@@ -59,7 +59,7 @@ export function ScoutCamHero() {
         </g>
       </svg>
 
-      <div className="relative z-10 w-[250px] rounded-[2rem] border-[6px] border-[#222B26] bg-[#0B0F0D] shadow-[0_30px_60px_-16px_rgba(0,0,0,0.85)] md:w-[300px]">
+      <div className="relative z-10 w-[clamp(158px,49vw,210px)] rounded-[2rem] border-[6px] border-[#222B26] bg-[#0B0F0D] shadow-[0_30px_60px_-16px_rgba(0,0,0,0.85)]">
         <div className="relative aspect-[390/844] w-full overflow-hidden rounded-[1.6rem]">
           {scenes.map((s, i) => {
             const active = i === index
@@ -110,7 +110,7 @@ export function ScoutCamHero() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? "Play animation" : "Pause animation"}
-        className="motion-reduce:hidden absolute bottom-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full text-[#94A39A] transition-colors hover:bg-[#1A221E] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135]"
+        className="motion-reduce:hidden absolute bottom-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#0B0F0D] text-white transition-colors hover:bg-[#1A221E] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135]"
       >
         {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
       </button>

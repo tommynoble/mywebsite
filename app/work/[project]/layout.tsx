@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react"
 const titles: Record<string, { title: string; description: string }> = {
   "culdaet-website": { title: "Culdaet Audio website", description: "How a recording task leads to the right plug-in across six product pages." },
   "culdaet-audio": { title: "Voc Ryder | Culdaet Audio", description: "Designing vocal plug-in interfaces that let engineers see and control automated gain changes." },
-  "scout-cam": { title: "Scout Cam", description: "How I designed a mobile product that turns grassroots football footage into highlights and safe scout discovery." },
+  "scout-cam": { title: "Scout Cam", description: "A mobile app in progress for grassroots football highlights, family permissions and scouting through academies." },
   yendidi: { title: "YenDidii App", description: "Designing and shipping a shared dining app for guests and hosts. Explore five Figma prototype flows, wireframes and the design system." },
   "yendidii-website": { title: "YenDidii Website", description: "How I went from helping design the YenDidii iOS app to designing and building its public website for App Store submission." },
   snapciet: { title: "Snapciet", description: "How I turned paper receipts into a simple, organized record of spending." },
@@ -29,7 +29,7 @@ export default function ProjectLayout({
     <div className={styles.project} data-project={params.project}>
       <ProjectBackdrop project={params.project} />
       {/* Absolute Back Button */}
-      <div className={`pointer-events-none absolute inset-x-0 z-40 ${["yendidi", "yendidii-website"].includes(params.project) ? "top-32 md:top-40" : "top-[197px] md:top-[244px]"}`}>
+      <div className={`pointer-events-none absolute inset-x-0 z-40 ${["yendidi", "yendidii-website", "scout-cam"].includes(params.project) ? "top-32 md:top-40" : "top-[197px] md:top-[244px]"}`}>
         <div className="mx-auto w-full max-w-[1248px] px-6 md:px-12">
           <Link
             href="/work"
