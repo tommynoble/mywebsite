@@ -7,23 +7,23 @@ const roles = [
   {
     id: "indian-health-service",
     company: "Indian Health Service",
-    role: "UI/UX Designer",
-    start: "September 2023",
-    end: "Present",
+    role: "Lead UI/UX Designer & Accessibility Specialist (Contract)",
+    start: "2022",
+    end: "2025",
     story: [
-      "I design pages that help American Indian and Alaska Native patients and health staff find care information. I use site analytics to spot where people lose their way, then check whether the navigation or wording is getting in their way.",
-      "I map the paths in Figma and work with developers and content teams to build them in Mura CMS. I check contrast, keyboard navigation and screen reader structure against Section 508 requirements, then optimize assets to keep pages fast.",
+      "I designed pages that help American Indian and Alaska Native patients and health staff find care information. I used site analytics to spot where people lost their way, then checked whether the navigation or wording was getting in their way.",
+      "I mapped those paths in Figma and worked with developers and content teams to build them in Mura CMS. I checked contrast, keyboard navigation and screen reader structure against Section 508 requirements, then optimized assets to keep pages fast.",
     ],
   },
   {
     id: "nurse-org",
     company: "Nurse.org",
     role: "UI/UX Designer",
-    start: "February 2023",
-    end: "Present",
+    start: "2019",
+    end: "2022",
     story: [
-      "People come to Nurse.org with questions about education and careers. I run surveys to learn what readers need, then work with our editorial and marketing teams to decide what a page should answer first.",
-      "I start with mobile layouts in Figma, turn repeated patterns into reusable components and build responsive pages in HTML and CSS. I stay involved through launch to fix issues that show up in the browser.",
+      "People come to Nurse.org with questions about education and careers. I ran surveys to learn what readers needed, then worked with our editorial and marketing teams to decide what a page should answer first.",
+      "I started with mobile layouts in Figma, turned repeated patterns into reusable components and built responsive pages in HTML and CSS. I stayed involved through launch to fix issues that showed up in the browser.",
     ],
   },
   {
@@ -69,8 +69,8 @@ export function JourneySection() {
             </h1>
             <p className={styles.lead}>
               Four years in support taught me to listen for the moment someone
-              gets stuck. In 2023, I took that habit into design. Today I build
-              tools that help people find care and plan careers in nursing.
+              gets stuck. I brought that habit to Nurse.org and Indian Health
+              Service, where I helped people plan nursing careers and find care.
             </p>
             <div className={styles.actions}>
               <a href="/resume.pdf" target="_blank" rel="noreferrer">

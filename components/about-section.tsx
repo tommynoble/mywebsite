@@ -93,17 +93,17 @@ export function AboutSection() {
           </div>
           <div className={styles.prose}>
             <p>
-              Since September 2023, I’ve worked as a UI/UX designer at the{" "}
-              <strong>Indian Health Service</strong>. I use site analytics and
+              From 2022 to 2025, I worked as a lead UI/UX designer and accessibility specialist on contract with the{" "}
+              <strong>Indian Health Service</strong>. I used site analytics and
               usability checks to see where American Indian and Alaska Native
-              patients and health staff get stuck. Sometimes the problem is
-              where a link sits. Sometimes it’s what the link says.
+              patients and health staff got stuck. Sometimes the problem was
+              where a link sat. Sometimes it was what the link said.
             </p>
             <p>
-              I map those paths in Figma, then work with developers and content
+              I mapped those paths in Figma, then worked with developers and content
               teams to build the pages in Mura CMS. As part of our Section 508
-              checks, I review color contrast, navigate with a keyboard and
-              check how a screen reader presents the headings.
+              checks, I reviewed color contrast, navigated by keyboard and
+              checked how a screen reader presented the headings.
             </p>
             <Link href="/journey">
               Explore my journey <ArrowRight size={17} />
@@ -145,13 +145,13 @@ export function AboutSection() {
           </div>
           <div className={styles.prose}>
             <p>
-              At <strong>Nurse.org</strong>, I survey people exploring nursing
-              careers and education. Their answers help me and the editorial
-              team decide which questions a page needs to answer first.
+              From 2019 to 2022 at <strong>Nurse.org</strong>, I surveyed people exploring nursing
+              careers and education. Their answers helped our editorial
+              team decide which questions a page needed to answer first.
             </p>
             <p>
-              I start with the smallest screen. I sketch the layout, test the
-              idea in a prototype and build responsive components in HTML, CSS
+              I started with the smallest screen. I sketched the layout, tested the
+              idea in a prototype and built responsive components in HTML, CSS
               and JavaScript.
             </p>
             <Link href="/work">
